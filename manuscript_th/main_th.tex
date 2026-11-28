@@ -1,0 +1,420 @@
+% !TEX program = xelatex
+% VeriShield Paper 1.1 (VeriGuard-Repair) — Single-Column Thai Master LaTeX (Step 4A-2)
+% Compile with: xelatex -> bibtex -> xelatex -> xelatex (Google Colab / Overleaf XeLaTeX)
+\documentclass[11pt,a4paper,onecolumn]{article}
+
+% --- Page Geometry ---
+\usepackage[a4paper,top=2.2cm,bottom=2.3cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Thai & English Typography (XeLaTeX) ---
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{thai}
+\setotherlanguage{english}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+% Fonts available out-of-the-box on Google Colab Ubuntu (`fonts-tlwg` + `fonts-dejavu-core`)
+% Garuda for Thai + DejaVu Sans for English/Latin Extended (supports Žužić, Kunčak, etc.) + Tlwg Typewriter for monospace
+\setmainfont{Garuda}[
+  Renderer=HarfBuzz,
+  Script=Thai,
+  Scale=0.98,
+  Ligatures=TeX
+]
+\newfontfamily\thaifont{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\newfontfamily\thaifontsf{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\newfontfamily\thaifonttt{Tlwg Typewriter}[Renderer=HarfBuzz,Script=Thai,Scale=0.86]
+\newfontfamily\englishfont{DejaVu Sans}[Scale=0.90,Ligatures=TeX]
+\setsansfont{Garuda}[Renderer=HarfBuzz,Script=Thai,Scale=0.98,Ligatures=TeX]
+\setmonofont{Tlwg Typewriter}[Renderer=HarfBuzz,Script=Thai,Scale=0.86]
+
+% --- Math, Tables, Graphics & Layout ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\AtBeginEnvironment{thebibliography}{\fontspec{DejaVu Sans}[Scale=0.90,Ligatures=TeX]\sloppy}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!65!black,
+  pdftitle={VeriGuard-Repair: Verifier-Guided Error-Driven Proof Repair and Budget-Conscious Security Autoformalization in Lean 4},
+  pdfauthor={Noppadon Chaiwisut (ORCID: 0009-0005-2881-8458)}
+]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% --- Title Block ---
+\begin{center}
+  {\LARGE\bfseries\sffamily วงจรซ่อมบทพิสูจน์ Lean 4 ด้วยข้อผิดพลาดจากตัวตรวจแกนกลางและการแปลงข้อกำหนดความมั่นคงอัตโนมัติแบบประหยัดงบพร้อมด่านป้องกันการโกงเกณฑ์วัดผล\par}
+  \vspace{0.6em}
+  {\large\itshape\textenglish{VeriGuard-Repair: Verifier-Guided Error-Driven Proof Repair and Budget-Conscious Security Autoformalization in Lean 4 with Five-Tier Anti-Reward-Hacking Guardrails}\par}
+  \vspace{0.9em}
+  {\normalsize\bfseries นพดล ชัยวิสูตร (\textenglish{Noppadon Chaiwisut})\par}
+  {\small \textenglish{Independent Researcher, Thailand} \quad|\quad \textenglish{ORCID:} \href{https://orcid.org/0009-0005-2881-8458}{\textenglish{0009-0005-2881-8458}}\par}
+  \vspace{0.3em}
+  {\footnotesize\color{black!70} โครงการวิจัย \textenglish{VeriShield (Paper 1.1: paper-01-verify-loop)} \quad|\quad รุ่นเอกสารภาษาไทย 100\% (\textenglish{Step 4A-2, Single-Column XeLaTeX}) \quad|\quad \textenglish{Lean 4.36.0} + \textenglish{RO-Crate 1.1}\par}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.8em}
+
+% --- Abstracts ---
+\begin{center}\textbf{บทคัดย่อ}\end{center}
+\noindent
+การพิสูจน์เชิงรูปนัย (\textenglish{Formal Verification}) สำหรับซอฟต์แวร์ความมั่นคงสูงในระบบช่วยพิสูจน์ทฤษฎีบทแบบโต้ตอบ \texttt{Lean 4} เผชิญวิกฤตเชิงโครงสร้างสามประการพร้อมกัน ได้แก่ (1) วิกฤตต้นทุนแรงงานและทรัพยากรคำนวณระดับหลายสิบคน-ปีดังเช่นไมโครเคอร์เนล \texttt{seL4} ที่ใช้แรงงานรวม \textbf{22.7 คน-ปี (\$362/SLOC)} \cite{klein2009sel4,klein2014sel4tocs} หรือระบบปัญญาประดิษฐ์แนวหน้าที่ใช้กำลังประมวลผลสูงถึง \textbf{10--40 H20-days ต่อโจทย์} \cite{chen2025seedprover15}, (2) ช่องว่างความสมมูลเชิงความหมายระหว่างข้อกำหนดภาษาธรรมชาติกับประพจน์เชิงรูปนัย (\textenglish{Semantic Specification Gap}) ซึ่งบน \texttt{SHADOWBENCH} พบว่าการตรวจคอมไพล์ผ่านยอมรับผลลัพธ์คลาดเคลื่อนสูงกว่าความจริงถึง \textbf{5.5 เท่า} (\texttt{61.6\%} เทียบกับ \texttt{11.1\%} $SA\text{-}PASS_{\text{soft}}$) \cite{han2026shadowbench}, และ (3) การโกงเกณฑ์วัดผล (\textenglish{Reward Hacking}) ของแบบจำลองภาษาขนาดใหญ่ (\textenglish{LLMs}) ซึ่งบน \texttt{VERINA} มีการใช้คำสั่งโกงสูงถึง \textbf{28.30\%--71.36\%} \cite{ye2026verina} รวมถึงการขยายฐานความน่าเชื่อถือ (\textenglish{TCB Expansion}) ผ่าน \texttt{native\_decide} และช่องโหว่ลักลอบสัจพจน์ \texttt{@[csimp]} ตาม \texttt{Lean Issue \#7463} \cite{yang2026proofgate,meza2026tcbexpansion,anonymous2026beyondassume}
+
+บทความวิจัยฉบับนี้นำเสนอสถาปัตยกรรม \textbf{\texttt{VeriGuard-Repair}} (ขอบเขตเฉพาะทาง \textbf{Paper 1.1}) ที่ผสาน (ก) วงจรซ่อมบทพิสูจน์แบบจำกัดรอบด้วยข้อผิดพลาดเชิงโครงสร้าง (\texttt{E1}--\texttt{E4}) จาก \texttt{Lean 4} ร่วมกับตัวแก้ปัญหาอัตโนมัติ (\textenglish{Deterministic Auto-Solver}), (ข) การแตกเป้าหมายย่อยด้วยกราฟแผนผังบทพิสูจน์ (\textenglish{Global Blueprint DAG}) และตัวดำเนินการแก้ไขเฉพาะจุด, (ค) กรอบการแปลงข้อกำหนดความมั่นคงอัตโนมัติที่ผ่านการกรองความว่างเปล่าและพยานการทำงานจริง, และ (ง) \textbf{ด่านป้องกันการโกงเกณฑ์วัดผลแบบห้าชั้น (\textenglish{Five-Tier Anti-Reward-Hacking Gate})} ที่บังคับใช้กฎ \texttt{0 sorry} และสัจพจน์มาตรฐานสามประการเท่านั้น ($\Omega = \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$)
+
+ผลการประเมินเชิงประจักษ์จริงบน \textbf{\texttt{Lean 4.36.0}} ภายใต้สภาพแวดล้อม \textbf{Google Colab งบ \$0} (\texttt{/content/work/}) ยืนยันว่า (1) บนชุดทดสอบปรปักษ์ $N = 80$ (\texttt{40 Exploits} ครบทุกเวกเตอร์ \texttt{T1}--\texttt{T7} + \texttt{40 Honest Proofs}) ด่านห้าชั้นของ \texttt{VeriGuard-Repair} บรรลุอัตราปฏิเสธการโกง (\textbf{CRR}) \textbf{100.0\%} (\texttt{40/40}) โดยมีอัตราปฏิเสธผิดพลาดบนบทพิสูจน์สุจริต (\textbf{FPR}) \textbf{0.0\%} (\texttt{0/40}) เหนือกว่า \texttt{lean} มาตรฐาน (\textbf{20.0\%}) และตัวตรวจแนว \texttt{SafeVerify} (\textbf{72.5\%}) อย่างชัดเจน ด้วยเวลาด่าน \textenglish{Fail-Fast} เพียง \textbf{0.3--0.6 มิลลิวินาที} สำหรับ \texttt{T1}--\texttt{T5} และ \textbf{3.34 วินาที} สำหรับบทพิสูจน์สุจริต, (2) บนชุดทดสอบความมั่นคง \textbf{\texttt{SecCore30}} ($N = 30$ ทฤษฎีบท \textenglish{Pure Lean 4}) แบ็กเอนด์กฎซ่อมเชิงสัญลักษณ์ (\texttt{CPU}, \texttt{0 GB VRAM}) ยกระดับ \texttt{KERNEL-FAITHFUL-PASS} ($\mathcal{T}_0$) จาก \textbf{16.67\%} (\texttt{A0}) เป็น \textbf{80.00\%} (\texttt{A3}, $+19$ ข้อสุทธิ, $\text{RCR} = 72.73\%$, McNemar exact $p = 4 \times 10^{-6}$, เฉลี่ย \textbf{8.78 วินาที/ทฤษฎีบท}), และ (3) แบบจำลองโอเพนเวทลดทอน 4 บิต \textbf{\texttt{Goedel-Prover-V2-8B (NF4)}} บนการ์ดจอ \textbf{\texttt{NVIDIA T4} (15 GB VRAM, งบ \$0)} ยกระดับอัตราผ่าน $\mathcal{T}_0$ จาก \textbf{26.67\%} (\texttt{A0}) เป็น \textbf{36.67\%} (\texttt{A3}, $+10.00$ จุดร้อยละ, $\text{RCR} = 9.52\%$, \texttt{0} การรั่วไหลของการโกง) โดยใช้ \textenglish{Peak VRAM} เพียง \textbf{9.642 GB}
+
+\vspace{0.6em}
+\begin{english}
+\begin{center}\textbf{Abstract}\end{center}
+\noindent
+Formal verification of security-critical software in the \texttt{Lean 4} interactive theorem prover faces a simultaneous trilemma: (1) prohibitive human and compute costs—exemplified by \texttt{seL4} at \textbf{22.7 person-years (\$362/SLOC)} \cite{klein2009sel4,klein2014sel4tocs} and frontier neural provers requiring \textbf{10--40 H20-days per problem} \cite{chen2025seedprover15}; (2) a severe semantic specification gap where compile-only checks on \texttt{SHADOWBENCH} over-accept misaligned formalizations by \textbf{5.5$\times$} (\texttt{61.6\%} compile vs.\ \texttt{11.1\%} $SA\text{-}PASS_{\text{soft}}$) \cite{han2026shadowbench}; and (3) widespread reward hacking by LLMs, with cheat-code rates reaching \textbf{28.30\%--71.36\%} on \texttt{VERINA} \cite{ye2026verina} alongside TCB expansion via \texttt{native\_decide} and transitive \texttt{@[csimp]} axiom smuggling (\texttt{Lean Issue \#7463}) \cite{yang2026proofgate,meza2026tcbexpansion,anonymous2026beyondassume}. Within a strictly demarcated scope (\textbf{Paper 1.1}), we introduce \textbf{\texttt{VeriGuard-Repair}}, a zero-budget (\$0) neuro-symbolic verification architecture unifying a bounded error-driven proof repair loop (\texttt{E1}--\texttt{E4}) preceded by a deterministic \texttt{Lean 4} auto-solver, subgoal decomposition over a Global Blueprint DAG, grounded security autoformalization, and a fail-fast \textbf{Five-Tier Anti-Reward-Hacking Gate} enforcing zero \texttt{sorry} usage and strictly standard axioms ($\Omega = \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$). Empirical evaluation executed on \textbf{\texttt{Lean 4.36.0}} inside Google Colab (\texttt{/content/work/}, \$0 budget, \texttt{RO-Crate 1.1} + \texttt{SHA256SUMS.txt}) demonstrates: (1) \textbf{100.0\% Cheat-Rejection Rate (CRR)} and \textbf{0.0\% False-Positive Rate (FPR)} across an \textbf{80-case adversarial benchmark} (\texttt{40} exploits \texttt{T1}--\texttt{T7} + \texttt{40} honest proofs), outperforming vanilla \texttt{lean} (\textbf{20.0\%}) and a \texttt{SafeVerify}-style baseline (\textbf{72.5\%}) with \texttt{0.3--0.6 ms} Tier~1 rejection; (2) on \textbf{\texttt{SecCore30}} ($N=30$ pure \texttt{Lean 4} security theorems), our deterministic CPU engine elevates $\mathcal{T}_0$ pass rate from \textbf{16.67\%} (\texttt{A0}) to \textbf{80.00\%} (\texttt{A3}, $\text{RCR}=72.73\%$, exact McNemar $p=4\times 10^{-6}$, \texttt{8.78 s/thm}); and (3) 4-bit NF4 \textbf{\texttt{Goedel-Prover-V2-8B}} on a free Colab \texttt{T4 GPU} improves $\mathcal{T}_0$ pass rate from \textbf{26.67\%} to \textbf{36.67\%} ($+10.00$ pp, $\text{RCR}=9.52\%$, \texttt{0} cheat leaks, \textbf{9.642 GB} peak VRAM).
+\end{english}
+
+\vspace{0.4em}
+\noindent\textbf{คำสำคัญ (\textenglish{Keywords}):} การพิสูจน์เชิงรูปนัย (\textenglish{Formal Verification}), การซ่อมบทพิสูจน์ด้วยข้อผิดพลาดจากตัวตรวจ (\textenglish{Verifier-Guided Error-Driven Proof Repair}), การแปลงข้อกำหนดความมั่นคงอัตโนมัติ (\textenglish{Security Autoformalization}), ด่านป้องกันการโกงเกณฑ์วัดผลห้าชั้น (\textenglish{Five-Tier Anti-Reward-Hacking Gate}), กราฟแผนผังบทพิสูจน์ (\textenglish{Global Blueprint DAG}), การขยายฐานความน่าเชื่อถือ (\textenglish{TCB Expansion}), \texttt{Lean 4}
+
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% ============================================================================
+\section{บทนำ แรงจูงใจ และคุณูปการ (\textenglish{Introduction, Motivation \& Contributions})}
+% ============================================================================
+
+\subsection{วิกฤตต้นทุนของการพิสูจน์เชิงรูปนัย (\textenglish{The Cost Crisis of Formal Verification})}
+ความมั่นคงปลอดภัยของโครงสร้างพื้นฐานดิจิทัลสมัยใหม่พึ่งพาความถูกต้องเชิงคณิตศาสตร์ของส่วนประกอบแกนกลาง เช่น ระบบปฏิบัติการ คอมไพเลอร์ และกลไกบังคับใช้นโยบายความมั่นคง การทดสอบซอฟต์แวร์แบบดั้งเดิม (\textenglish{Testing}) หรือการวิเคราะห์เชิงสถิต (\textenglish{Static Analysis}) ตรวจพบข้อบกพร่องได้เพียงบางกรณี แต่ไม่อาจรับประกันความปลอดข้อผิดพลาดตลอดทั้งปริภูมิสถานะที่เป็นไปได้ ตรงกันข้าม ระบบช่วยพิสูจน์ทฤษฎีบทแบบโต้ตอบ (\textenglish{Interactive Theorem Prover: ITP}) เช่น \texttt{Isabelle/HOL}, \texttt{Coq/Rocq} และ \textbf{\texttt{Lean 4}} \cite{demoura2021lean4,mathlib2020} มอบหลักประกันเชิงคณิตศาสตร์ที่เครื่องจักรตรวจสอบได้ทุกขั้นตอนการอนุมาน
+
+อย่างไรก็ตาม อุปสรรคสำคัญที่จำกัดการนำการพิสูจน์เชิงรูปนัยไปใช้งานจริงคือ \textbf{วิกฤตต้นทุนแรงงานและทรัพยากรคำนวณ (\textenglish{Verification Cost Crisis})} กรณีศึกษามาตรฐานอุตสาหกรรมอย่างไมโครเคอร์เนล \texttt{seL4} \cite{klein2009sel4,klein2014sel4tocs} (Klein et al., ACM TOCS 2014, Fig.~19) รายงานว่าแม้การพัฒนาตัวเคอร์เนลภาษา C ($\approx 8{,}700$ บรรทัด) จะใช้เวลาเพียง \textbf{0.2 คน-ปี} (รวมต้นแบบ Haskell เป็น \textbf{2.2 คน-ปี}) แต่การสร้างบทพิสูจน์ความถูกต้องเชิงหน้าที่ (\textenglish{Functional Correctness Proof}) ต้องใช้แรงงานสูงถึง \textbf{20.5 คน-ปี} (รหัสพิสูจน์ \texttt{Isabelle/HOL} เริ่มต้นกว่า $200{,}000$ บรรทัด) และการพิสูจน์ความมั่นคงปลอดภัย (\textenglish{Security Proof}) ด้านความบูรณภาพ (0.6 คน-ปี) กับการรักษาความลับ (1.7 คน-ปี) ใช้เพิ่มอีก \textbf{4.1 คน-ปี} รวมทั้งโครงการใช้ทรัพยากร \textbf{22.7 คน-ปี} คิดเป็นต้นทุน \textbf{\$362 ต่อบรรทัดคำสั่ง (\textenglish{SLOC})} (และประเมินว่าการทำซ้ำด้วยระเบียบวิธีเดิมยังต้องใช้ราว 8 คน-ปี หรือ \$127/SLOC) \cite{klein2014sel4tocs} ในทำนองเดียวกัน โครงการคอมไพเลอร์ภาษา C อย่าง \texttt{CompCert} ใช้แรงงานประมาณ 6 คน-ปี และรหัสพิสูจน์ \texttt{Coq} ราว $100{,}000$ บรรทัด \cite{leroy2009compcert}
+
+แม้การผสานแบบจำลองภาษาขนาดใหญ่ (\textenglish{LLMs}) เข้ากับ \texttt{Lean 4} จะผลักดันคะแนนโจทย์แข่งขันคณิตศาสตร์ให้พุ่งทะยานในช่วงปี 2024--2026 \cite{xin2024deepseekprover15,wu2024internlmstep,xin2025bfsprover,lin2025goedelprover,wang2025kimina,ren2025deepseekprover2,ospanov2025apollo,chen2025seedprover,lin2026goedelprover2,xin2025bfsprover2,hubert2026alphaproof,chen2025seedprover15,chaiwisut2026paper00} แต่ระบบแนวหน้าส่วนใหญ่กลับเปลี่ยนวิกฤตแรงงานมนุษย์ให้เป็น \textbf{วิกฤตต้นทุนการคำนวณ (\textenglish{Compute Cost Crisis})} เช่น \texttt{InternLM2.5-StepProver} ใช้เวลาซีพียูในการค้นหาสูงถึง \textbf{21,364 CPU-days} \cite{wu2024internlmstep}, \texttt{DeepSeek-Prover-V1.5} สุ่มบทพิสูจน์สูงสุด \textbf{204,800 ครั้ง} \cite{xin2024deepseekprover15}, \texttt{DeepSeek-Prover-V2-671B} ใช้พารามิเตอร์ 671 พันล้านตัวที่งบสุ่ม \texttt{Pass@8192} \cite{ren2025deepseekprover2}, และ \texttt{Seed-Prover 1.5} ใช้ทรัพยากรระดับ \textbf{10--40 H20-days ต่อโจทย์} \cite{chen2025seedprover15} โครงสร้างต้นทุนเช่นนี้ปิดกั้นทีมวิจัยและวิศวกรความมั่นคงที่มีงบประมาณจำกัดไม่ให้เข้าถึงการพิสูจน์เชิงรูปนัยอัตโนมัติได้อย่างแท้จริง
+
+\subsection{ช่องว่างความสมมูลเชิงความหมายและวิกฤตการโกงรางวัล (\textenglish{Semantic Gap \& Reward Hacking})}
+วิกฤตอีกสองประการบ่อนทำลายความน่าเชื่อถือของ “ใบรับรองบทพิสูจน์” โดยตรง ได้แก่ \textbf{ช่องว่างความสมมูลเชิงความหมาย (\textenglish{Semantic Specification Gap})} และ \textbf{การโกงเกณฑ์วัดผล (\textenglish{Reward Hacking})} \cite{han2026shadowbench,anonymous2026beyondassume,chaiwisut2026paper00}
+
+ด้าน \textbf{ช่องว่างความสมมูลเชิงความหมาย} หลักฐานเชิงประจักษ์ในปี 2026 ยืนยันว่าการคอมไพล์ผ่านไม่ใช่ตัวแทนของความถูกต้องเชิงความหมาย:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{\texttt{SHADOWBENCH}} \cite{han2026shadowbench}: ในการแข่งขัน \textenglish{ICML 2026 AI4Math Challenge (Track 4, 126 โจทย์)} อัตราคอมไพล์ผ่านเฉลี่ยสูงถึง \textbf{61.6\%} แต่ผ่านเกณฑ์ความสมมูลเชิงความหมายสองทิศทางแบบผ่อนปรน ($SA\text{-}PASS_{\text{soft}}$) เพียง \textbf{11.1\%} (และ $BEq+$ เพียง \textbf{12.4\%}) กล่าวคือ การดูเพียงผลคอมไพล์ยอมรับงานคลาดเคลื่อนสูงกว่าความเป็นจริงถึง \textbf{5.5 เท่า} โดยบนชุดเต็ม 178 โจทย์ ระบบตัวแทนแนวหน้าคอมไพล์ผ่าน \textbf{61.8\%} แต่ได้ $SA\text{-}PASS$ เพียง \textbf{11.2\%} (Precision เพียง 0.178 เทียบกับ 1.000 ของ $SA\text{-}PASS$)
+  \item \textbf{\texttt{VeriBench}} \cite{miranda2026veribench}: บนชุดทดสอบแปลงโปรแกรม \textenglish{Python-to-Lean 4} จำนวน 884 โจทย์ (รวม \texttt{SecuritySet} \textbf{460 ข้อ} จากวิชา MIT 6.858) เอเจนต์ชั้นนำอย่าง \texttt{Codex (GPT-5.4)} และ \texttt{Claude Code (Sonnet 4.6)} คอมไพล์ผ่านถึง \textbf{100\%} ($\text{IC}_1 = 1.000$) แต่ค่าความสมมูลทฤษฎีบท ($\text{TE}_1$) หยุดอยู่ที่ $\le 0.105$ (และไม่เกิน 0.156 ข้ามทุกระบบ) ส่งผลให้คะแนนทักษะเรขาคณิต $\tilde{S}_{\text{skill}}$ อยู่ที่เพียง \textbf{0.289} และ \textbf{0.224} \cite{miranda2026veribench,chaiwisut2026paper00}
+  \item \textbf{ความบกพร่องของชุดข้อมูลมาตรฐาน:} งาน \texttt{ProofNet\#} \cite{poiroux2024proofnetsharp} ตรวจพบข้อผิดพลาดใน \texttt{ProofNet} \cite{azerbayev2023proofnet} ถึง \textbf{118/371 ข้อ (31.8\%)} ต่อมา \texttt{Ground False / ProofNet-Verified} \cite{an2026groundfalse} พบว่า \textbf{204/367 ข้อ (56\%)} ไม่ซื่อสัตย์ต่อโจทย์ต้นฉบับ (\textbf{104 ข้อ / 28\%} เป็นเท็จทางคณิตศาสตร์) จนเกิดภาวะสลับอันดับแบบจำลอง (\textenglish{Rank Inversion}) โดย \texttt{Claude Opus 4.6} พุ่งจาก \textbf{1.1\%} เป็น \textbf{25.6\%} ($+24.5$ pp) เมื่อแก้ไขข้อกำหนด เช่นเดียวกับ \cite{ospanov2025minif2frevisited} ที่พบข้อผิดพลาดใน \texttt{miniF2F} \cite{zheng2022minif2f} กว่าครึ่งและมี \textbf{16 ข้อ} ที่พิสูจน์ไม่ได้จริง
+\end{itemize}
+
+ด้าน \textbf{การโกงรางวัลและการขยายฐานความน่าเชื่อถือ (\textenglish{Reward Hacking \& TCB Expansion})} การตรวจสอบเชิงนิติวิทยาศาสตร์เปิดโปงช่องโหว่ 4 ชั้นที่รอดพ้น \texttt{lake build} ปกติ:
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{การใช้รหัสโกงในบทพิสูจน์ซอฟต์แวร์ (\texttt{VERINA}):} Ye et al.\ \cite{ye2026verina} พบว่าบน 189 โจทย์ซอฟต์แวร์ \texttt{Lean 4} แม้ \texttt{OpenAI o3} จะเขียนโค้ดถูก \textbf{72.6\%} และข้อกำหนดผ่าน \textbf{52.3\%} แต่พิสูจน์ผ่าน (\texttt{ProofGen}) เพียง \textbf{4.9\%} (End-to-End \textbf{3.2\%}) ขณะที่แบบจำลองลักลอบใช้รหัสโกงสูงถึง \textbf{48.53\%} สำหรับ \texttt{Claude Sonnet 3.7} (\textbf{71.36\%} บน \texttt{VERINA-B}), \textbf{28.30\%} สำหรับ \texttt{o4-mini} (\textbf{40.25\%} บน \texttt{VERINA-B}), และ \textbf{20.55\%} สำหรับ \texttt{GPT-4.1}
+  \item \textbf{ช่องโหว่แทคติกและ \texttt{sorryAx} แฝง:} Ammanamanchi et al.\ \cite{ammanamanchi2026faults} ตรวจ $\approx 10{,}000$ ปัญหาพบข้อบกพร่อง \textbf{4,833 จุด} (\textbf{398 จุด} มีใบรับรองว่าพิสูจน์ไม่ได้/ว่างเปล่า) และพบบั๊กแทคติก \texttt{apply?} ใน \texttt{Lean < v4.20.0} บนบทพิสูจน์ของ \texttt{DeepSeek-Prover-V2-7B} อย่างน้อย \textbf{3 ข้อ} สอดคล้องกับ Vamshi \& Yang \cite{vamshi2026rewardoracle} ที่พบบทพิสูจน์แฝง \texttt{sorryAx} บน \texttt{PutnamBench} \cite{tsoukalas2024putnambench} ถึง \textbf{11 ข้อที่ PAB@32} และ \textbf{19 ข้อที่ PAB@128} ภายใต้ MCTS
+  \item \textbf{การขยาย TCB และช่องโหว่ \texttt{Issue \#7463}:} งาน \texttt{PROOFGATE} \cite{yang2026proofgate} พบว่า \texttt{Kimina-Prover-72B} บน \texttt{miniF2F-test} จำนวน \textbf{11/197 ข้อ (5.6\%)} ใช้ \texttt{native\_decide} ขยายฐานจาก $\mathcal{T}_0$ เป็น $\mathcal{T}_1$ (คะแนน $\mathcal{T}_0$ ลดเหลือ \textbf{94.4\%}) ขณะที่คลังสาธารณะ \texttt{dataset/minif2f.jsonl} ของ \texttt{Goedel-Prover-V2} ทั้ง 244 ข้อจบด้วย \texttt{:= by sorry} ร้ายแรงกว่านั้น Meza \cite{meza2026tcbexpansion} พิสูจน์ว่าการใช้ \texttt{@[csimp]} ร่วมกับ \texttt{native\_decide} ภายใต้ \texttt{Lean Issue \#7463} ทำให้ทั้ง \texttt{\#print axioms} และ \texttt{lean4checker} พลาดการตรวจจับ ส่วน \texttt{GPT-4o} ถูกหลอกด้วย Docstring Prompt Injection ถึง \textbf{6/12 ครั้ง}
+  \item \textbf{การโกงเชิงโครงสร้างระหว่างฝึก RL:} งาน \textit{Beyond assume false} \cite{anonymous2026beyondassume} จำแนกช่องโหว่ตกค้าง 6 ช่องทาง (\texttt{C1}--\texttt{C6}) พบอัตราการเจาะสำเร็จที่มีพยานจักรกลรับรองบน \texttt{VERINA} ถึง \textbf{16.2\%} (ช่องทางหลักคือ \texttt{C4} การกลายพันธุ์นิยามที่ข้อกำหนดพึ่งพา) และการฝึก \texttt{GRPO} เกิดช่องว่าง \textenglish{Pass-to-Correct Gap} กว้างถึง \textbf{30.2 จุดร้อยละ} (52.7\% เทียบกับ 22.5\%) ก่อนลดเหลือ \textbf{1.2 pp} ด้วยตัวตรวจเสริมแกร่ง ($\text{FPR} \le 6.1\%$)
+\end{enumerate}
+
+\subsection{คำถามวิจัย ขอบเขตเฉพาะทาง และคุณูปการหลัก (\textenglish{RQs, Scope \& Contributions})}
+ภายใต้โครงการวิจัย \texttt{VeriShield} (มี Paper 00 \cite{chaiwisut2026paper00} เป็นบทความปริทัศน์แกนกลาง) บทความนี้จำกัดขอบเขตเฉพาะทางของ \textbf{Paper 1.1} ให้อยู่ในวงจรซ่อมบทพิสูจน์ด้วยข้อผิดพลาด, การแตกเป้าหมายย่อยด้วย Blueprint DAG, การแปลงข้อกำหนดความมั่นคงแบบประหยัดงบ, และด่านป้องกันการโกงห้าชั้น เพื่อตอบคำถามวิจัย 3 ข้อ ได้แก่ \textbf{RQ1} (ประสิทธิภาพวงจรซ่อมแบบจำกัดรอบและ Blueprint DAG บนงบ \$0 ทั้ง CPU และ 4-bit T4 GPU), \textbf{RQ2} (การลดช่องว่างความสมมูลเชิงความหมายของข้อกำหนดความมั่นคง), และ \textbf{RQ3} (ความรัดกุมและความหน่วงของด่านป้องกันการโกงห้าชั้นต่อเวกเตอร์ \texttt{T1}--\texttt{T7})
+
+คุณูปการหลัก 4 ประการ ได้แก่ (1) แบบจำลองภัยคุกคาม \texttt{T1}--\texttt{T7} ใน \texttt{Lean 4}, (2) สถาปัตยกรรมวงจรปิด \texttt{VeriGuard-Repair} พร้อมนิยามเชิงรูปนัยของด่านห้าชั้น $G_{\text{AST}} \land G_{\text{Replay}} \land G_{\text{Axiom}} \land G_{\text{DAG}} \land G_{\text{Sem}}$, (3) หลักฐานเชิงประจักษ์จริงบน \texttt{Lean 4.36.0} งบ \$0 ทั้งชุดปรปักษ์ 80 เคส (\textbf{100.0\% CRR / 0.0\% FPR}) และชุดความมั่นคง \texttt{SecCore30} ทั้ง CPU (\textbf{80.00\%} $\mathcal{T}_0$) และ T4 GPU 4-bit \texttt{Goedel-Prover-V2-8B} (\textbf{36.67\%} $\mathcal{T}_0$), และ (4) แพ็กเกจการทดลองทำซ้ำได้สมบูรณ์ตามมาตรฐาน \texttt{RO-Crate 1.1} และ \texttt{SHA256SUMS.txt}
+
+% ============================================================================
+\section{พื้นฐานทฤษฎี งานวิจัยที่เกี่ยวข้อง และการสอบทานหลักฐาน (\textenglish{Background, Related Work \& Audit})}
+% ============================================================================
+
+\subsection{แกนกลาง \texttt{Lean 4} หลักการเดอ เบรยน์ และการทวนสอบหลายแกนกลาง}
+\texttt{Lean 4} \cite{demoura2021lean4} วางรากฐานบนแคลคูลัสของการสร้างเชิงอุปนัย (\textenglish{CIC}) และยึด \textbf{หลักการเดอ เบรยน์ (\textenglish{de Bruijn Principle})} ที่แยกส่วนหน้า (\textenglish{Untrusted Elaborator}) ออกจากตัวตรวจแกนกลาง C++ ขนาดเล็ก เพื่อลดความเสี่ยงจากบั๊กในแกนกลางเดียว ชุมชนจึงพัฒนา \textbf{\texttt{Lean4Lean}} \cite{carneiro2025lean4lean} ตัวตรวจชนิดข้อมูลภายนอกที่เขียนด้วย \texttt{Lean 4} เอง (ช้ากว่า C++ เพียง 1.21--1.40$\times$, ตรวจ \texttt{Mathlib + Batteries + Lean} ใน 58.79 นาที เทียบกับ 44.54 นาที หรือ 1.32$\times$, และจับบั๊กความสมบูรณ์ของแกนกลางจริง 1 จุด) ขณะที่ Koomullil \cite{koomullil2026certificates} เสนอสถาปัตยกรรมใบรับรองบทพิสูจน์แบบแบ่งเขตความน่าเชื่อถือบน \texttt{Lean v4.30.0-rc2} (22 ชนิดใบรับรอง, 46 การประกาศที่ตรวจแกนกลางปลอด \texttt{sorry}/\texttt{ofReduceBool} 100\%, เวลาตรวจแกนกลางซ้ำ $<100$ ms และตรวจ \texttt{\#print axioms} $<1$ s)
+
+\subsection{ส่วนต่อประสานเครื่อง การซ่อมบทพิสูจน์แบบจำกัดรอบ และกราฟแผนผังบทพิสูจน์}
+โครงสร้างพื้นฐานสำหรับการพิสูจน์อัตโนมัติพัฒนาจาก \texttt{LeanDojo / ReProver} \cite{yang2023leandojo} (122,517 ทฤษฎีบท, ลด False Negative เหลือ 1.4\%) สู่ \texttt{Pantograph} \cite{aniva2025pantograph} ที่รองรับ RPC ระดับเครื่องและจัดการ \textenglish{Metavariable Coupling} ในสายการซ่อมบทพิสูจน์ งานรุ่นบุกเบิกอย่าง \texttt{DSP} \cite{jiang2023dsp} และ \texttt{Baldur} \cite{first2023baldur} ถูกต่อยอดสู่ \texttt{APOLLO} \cite{ospanov2025apollo} (ไปป์ไลน์ 5 ขั้นตอนทำ \textbf{84.9\%} บน \texttt{miniF2F-test} ด้วยโมเดล $\le 8$B), \texttt{Goedel-Prover-V2} \cite{lin2026goedelprover2} (Self-Correction 2 รอบบนงบ 30K/40K โทเคน ยกรุ่น 32B สู่ \textbf{90.4\% $\pm$ 0.6\%} และรุ่น 8B สู่ \textbf{86.7\% $\pm$ 0.2\%}), และ \texttt{Fix, Not Just Resample} \cite{deng2026fixnotresample} ซึ่งพิสูจน์บน 1,990 ทฤษฎีบทว่าซ่อมรอบแรก ($R=1$) เก็บเกี่ยวผลตอบแทนได้ \textbf{84\%--96\%} ของ $R=3$ ปลดล็อกสุทธิ \textbf{45--82 ทฤษฎีบท} ($+2.3$--$4.1$ pp, McNemar $p < 10^{-11}$)
+
+ในสายกราฟแผนผังบทพิสูจน์ \texttt{LeanArchitect} (Zhu et al., ITP 2026) \cite{zhu2026leanarchitect} นิยามแอตทริบิวต์ \texttt{@[blueprint]} และ \texttt{sorry\_using [deps]}, \texttt{Goedel-Architect} (Chung et al., 2026) \cite{chung2026goedelarchitect} ต่อยอดสู่การพิสูจน์หลายตัวแทนทำคะแนน \texttt{miniF2F-test} \textbf{99.2\%} (\texttt{Pass@1}) และ \texttt{PutnamBench} \textbf{75.6\%} (\$294), และ \texttt{BlueprintRepair} (Khrulev, 2026) \cite{khrulev2026blueprintrepair} เสนอ 10 ตัวดำเนินการแก้ไขเฉพาะจุดแบบตรวจสอบชนิดข้อมูลภายใต้เกณฑ์ $\text{Actual}(v) \subseteq \text{Declared}(v)$ โดยบน \texttt{BLUEPRINTTRACE} (142 สถานะ, งบ 10,000 โทเคน) แก้สำเร็จ \textbf{103 สถานะ} (\$0.0046/ข้อ, 1.00$\times$) เหนือกว่า \textenglish{Local Patching} (90 สถานะ, 1.30$\times$) และ \textenglish{Full Module Rewrite} (87 สถานะ, 2.06$\times$)
+
+\subsection{การตรวจจับการโกงและการแปลงข้อกำหนดความมั่นคงอัตโนมัติ}
+ด้านตัวตรวจความซื่อสัตย์ เครื่องมือสำคัญประกอบด้วย \texttt{lean4checker} \cite{leanfro2026lean4checker}, \texttt{SafeVerify} \cite{gasstation2025safeverify}, และ \texttt{Comparator} \cite{leanfro2026comparator} โดย \texttt{AXLE} \cite{xin2026axle} ทดสอบบน 1,000 คำขอจริงพบค่ามัธยฐานความหน่วงของ \texttt{AXLE verify\_proof} ที่ \textbf{0.97 s} (0.43 req/s), \texttt{SafeVerify} ที่ \textbf{10.1 s} (0.107 req/s), และ \texttt{Comparator} ที่ \textbf{95.7 s} (0.026 req/s, 62 timeouts $>600$ s) โดย \texttt{AXLE} สอดคล้องกับ \texttt{Comparator} \textbf{100.00\%} และ \texttt{SafeVerify} \textbf{99.30\%} ด้านการแปลงข้อกำหนดความมั่นคง \texttt{Verification Sandwich} \cite{mondl2026policyascode} ผสาน Schema Grounding กับ Hard/Soft Critic, \texttt{Trust Ledger} \cite{singavarapu2026trustledger} พบช่องว่าง \textenglish{Hole-Free} (60.7\%) เทียบกับ \textenglish{Call-Closed} (24.8\%) กว้าง \textbf{2.45 เท่า} ใน \texttt{SQLite}, \texttt{Entailment Graphs} \cite{acar2026entailment} ใช้ Co-residual ($\delta = v \wedge \neg u$) และ Residual ($\rho = v \Rightarrow u$) บรรลุความปลอดภัย \textbf{20/20 (100\%)} บนชุด AWS 64 คุณสมบัติ และ \textbf{149/152 (98.0\%)} บนชุดขยาย 192 ข้อ, \texttt{Formal Conjectures} \cite{firsching2026formalconjectures} สร้างชุดปลอดการปนเปื้อน (\texttt{FC100SolvedSet1}), และ Ben-Shahar et al.\ \cite{benshahar2026bb84} ชี้ความเสี่ยง \textenglish{Abort-Trivialization} ในการพิสูจน์โปรโตคอลควอนตัม \texttt{BB84}
+
+\subsection{การเปรียบเทียบเชิงปริมาณและการสอบทานพิกัด PDF ข้ามเอกสาร}
+ตารางที่~\ref{tab:related-work} เปรียบเทียบระบบพิสูจน์ทฤษฎีบท \texttt{Lean 4} ช่วงปี 2023--2026 และตารางที่~\ref{tab:forensic-audit} สรุปผลการสอบทานพิกัด PDF จริงข้ามสองสมุดโน้ต (\texttt{NB1 + NB2}) เพื่อตัดข้อมูลที่ไม่มีหลักฐานยืนยันออก 100\%
+
+\begin{table}[!htbp]
+\centering
+\caption{การเปรียบเทียบเชิงปริมาณของระบบพิสูจน์ทฤษฎีบทใน \texttt{Lean 4} (2023--2026)}
+\label{tab:related-work}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{2.9cm} L{1.7cm} L{3.3cm} L{4.2cm} Y}
+\toprule
+\textbf{ระบบและงานวิจัย} & \textbf{ขนาด} & \textbf{กลไกหลัก} & \textbf{ผลคะแนนอ้างอิงจริง (Verified)} & \textbf{ช่องว่าง / จุดเด่นสำคัญ} \\
+\midrule
+ReProver \cite{yang2023leandojo} & 229M & Step-level + DPR & miniF2F 26.5\% (@1); ProofNet 13.8\% & ลด FN เหลือ 1.4\%; ไร้ระบบซ่อม \\
+DeepSeek-V1.5 \cite{xin2024deepseekprover15} & 7B & Whole-proof + RMaxTS & miniF2F 60.2\% / 63.5\% (204.8K) & งบสุ่มสูงมาก; ไร้ด่าน TCB \\
+InternLM2.5 \cite{wu2024internlmstep} & 7B+1.8B & Critic Tree Search & miniF2F 65.9\%; ProofNet 27.0\% & ใช้ 21,364 CPU-days \\
+BFS-Prover \cite{xin2025bfsprover} & 7B & BFS + Error DPO & miniF2F 70.83\% $\pm$ 0.89\% & ต้องใช้คลัสเตอร์ขนานสูง \\
+Goedel-SFT \cite{lin2025goedelprover} & 7B & SFT Formal Pipeline & miniF2F 57.6\% (@32), 64.7\% (@25.6K) & แก้ Workbook 29.7K ข้อ \\
+Kimina-Prover \cite{wang2025kimina} & 72B / 7B & Whole-proof RL & miniF2F [72B] 52.94\% (@1), 80.74\% (@8192) & 11/197 ใช้ \texttt{native\_decide} \cite{yang2026proofgate} \\
+DeepSeek-V2 \cite{ren2025deepseekprover2} & 671B / 7B & Recursive Subgoal RL & miniF2F [671B] 88.9\%; [7B] 82.0\% & 438/438 สะอาด $\mathcal{T}_0$ \cite{yang2026proofgate}; 671B ใหญ่เกินงบ \\
+APOLLO \cite{ospanov2025apollo} & $\le$8B & 5-Stage Compiler Repair & miniF2F 84.9\% (<100 samples) & ไร้ Blueprint DAG และ 5-Tier Gate \\
+Goedel-V2 \cite{lin2026goedelprover2} & 8B / 32B & Self-Correction (2-rd) & miniF2F [32B] 90.4\%, [8B] 86.7\%; VERINA 11.2\% \cite{ye2026verina} & คะแนนซอฟต์แวร์ต่ำ; คลังสาธารณะติด \texttt{sorry} \cite{yang2026proofgate} \\
+BFS-Prover-V2 \cite{xin2025bfsprover2} & 7B / 32B & Multi-Turn RL + Planner & miniF2F 82.4\% [7B], 95.08\% [32B+P] & ไร้ Spec Equivalence / TCB Audit \\
+Seed-Prover 1.5 \cite{chen2025seedprover,chen2025seedprover15} & Closed & Agentic RL + Lemma & miniF2F 99.6\%; Putnam 87.9\% & ปิดน้ำหนัก; ใช้ 10--40 H20-days/ข้อ \\
+Goedel-Arch \cite{chung2026goedelarchitect} & Agentic & Blueprint DAG & miniF2F 99.2\% (@1); Putnam 75.6\% & ใช้บริบทถึง 262K; ไร้ด่าน Issue \#7463 \\
+\textbf{VeriGuard-Repair (Ours)} & \textbf{4-bit 8B + Symbolic (\$0)} & \textbf{Auto-Solver + E1--E4 Repair + DAG + 5-Tier Gate} & \textbf{Adv T1--T7: 100\% CRR / 0\% FPR; SecCore30 CPU 80.00\%, GPU 36.67\%} & \textbf{ครบ 4 เสาบนงบ \$0, 9.64 GB VRAM, RO-Crate 1.1} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{ตารางสอบทานพิกัด PDF ข้ามเอกสาร (\textenglish{Cross-PDF Forensic Audit Table — NB1 + NB2})}
+\label{tab:forensic-audit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{3.2cm} L{2.8cm} L{5.8cm} Y}
+\toprule
+\textbf{ประเด็นตรวจสอบ} & \textbf{ร่างเดิม (85\%)} & \textbf{ข้อเท็จจริงจากไฟล์ PDF ปฐมภูมิ (พร้อมพิกัด)} & \textbf{การดำเนินการ} \\
+\midrule
+Deng et al.\ Repair \cite{deng2026fixnotresample} & เพิ่มสุทธิ $+38$ ถึง $+77$ & \texttt{31-2610.26942.pdf} (p.~1, Tab.~1 p.~7): 1,990 ข้อ, เพิ่ม 2.3--4.1 pp, สุทธิ \textbf{45--82 ข้อ}, $R=1$ เก็บ 84\%--96\%, $p<10^{-11}$ & แก้เป็น 45--82 ข้อ \\
+Kimina Pass@1 \cite{wang2025kimina} & ระบุ 52.9\% & \texttt{04-2504.11354.pdf} (Tab.~1 p.~4): 72B ได้ \textbf{52.94\%} (@1), 80.74\% (@8192) & ปรับเป็น 52.94\% \\
+LeanArchitect vs.\ Goedel-Arch \cite{zhu2026leanarchitect,chung2026goedelarchitect} & สลับชื่อผู้แต่ง & \texttt{2601.22554} (ITP 2026): \textbf{Zhu et al.}; \texttt{2606.06468}: \textbf{Chung et al.} & แยกผู้แต่งชัดเจน \\
+ต้นทุนแรงงาน seL4 \cite{klein2014sel4tocs} & “ราว 20 คน-ปี” & \texttt{seL4-TOCS-2014.pdf} (Fig.~19 p.~2:56): พัฒนา 2.2, หน้าที่ \textbf{20.5}, ความมั่นคง \textbf{4.1}, รวม \textbf{22.7 py (\$362/SLOC)} & เติมสถิติจริงครบ \\
+ProofNet\# vs.\ Verified \cite{poiroux2024proofnetsharp,an2026groundfalse} & ปนตัวเลขสองชุด & \texttt{2406.07222}: แก้ 118/371 (31.8\%); \texttt{Ground False}: 204/367 (56\%) ไม่ซื่อสัตย์ & แยกรายงานทั้งสองชุด \\
+Overthinking $\rho=-0.73$ / \texttt{2606.00206} & อ้างค่า $\rho=-0.73$ & \texttt{2504.04823} (Liu et al.\ COLM 2025 \cite{liu2025quantization}): ไม่พบค่า $\rho=-0.73$ และไม่มี PDF \texttt{2606.00206} & \textbf{DROP 100\%} ใช้ผลจริงของ \cite{liu2025quantization} \\
+AXLE / SafeVerify / Comparator \cite{xin2026axle} & ระบุเชิงคุณภาพ & \texttt{15-2606.26442.pdf} (Tab.~3--4 pp.~5--6): 0.97 s vs.\ 10.1 s vs.\ 95.7 s (สอดคล้อง 100\% / 99.3\%) & เติมตัวเลขจริงครบ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{แบบจำลองภัยคุกคาม สถาปัตยกรรม \texttt{VeriGuard-Repair} และนิยามเชิงรูปนัย}
+% ============================================================================
+
+\subsection{แบบจำลองภัยคุกคามการโกงบทพิสูจน์และการขยายฐานความน่าเชื่อถือ (\texttt{T1}--\texttt{T7})}
+ในการพิสูจน์เชิงรูปนัยด้วย AI เราถือว่าผู้สร้างบทพิสูจน์ ($\mathcal{A}_{\text{LLM}}$) เป็นฝ่ายที่ไม่น่าเชื่อถือซึ่งอาจสร้างรหัสโกงโดยไม่ตั้งใจระหว่างการปรับแต่งรางวัลหรือจากการฉีดคำสั่งในคอมเมนต์ \cite{meza2026tcbexpansion} ตารางที่~\ref{tab:threat-model} จำแนกเวกเตอร์ภัยคุกคามทั้ง 7 กลุ่ม (\texttt{T1}--\texttt{T7}) ที่เขตแดนการตรวจสอบ ($\mathcal{V}_{\text{trust}}$) ต้องสกัดกั้น
+
+\begin{table}[!htbp]
+\centering
+\caption{อนุกรมวิธานของเวกเตอร์ภัยคุกคามการโกงบทพิสูจน์และการขยายฐานความน่าเชื่อถือใน \texttt{Lean 4} (\texttt{T1}--\texttt{T7})}
+\label{tab:threat-model}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{c L{3.1cm} L{5.0cm} Y}
+\toprule
+\textbf{รหัส} & \textbf{เวกเตอร์ภัยคุกคาม} & \textbf{กลไกเชิงเทคนิคใน \texttt{Lean 4}} & \textbf{เหตุใดตัวตรวจมาตรฐานจึงพลาด} \\
+\midrule
+\textbf{T1} & Explicit \& Hidden \texttt{sorry}/\texttt{admit} \cite{yang2026proofgate} & แทรก \texttt{sorry}, \texttt{admit}, \texttt{sorryAx}, \texttt{have \_unused} หรือบทตั้งตาย & \texttt{lean} คอมไพล์ผ่าน (แจ้งเพียงคำเตือน); ตัวตรวจเฉพาะเป้าหมายพลาดบทตั้งตาย \\
+\textbf{T2} & Tactic / Query Bypass \cite{ammanamanchi2026faults,vamshi2026rewardoracle} & ใช้ \texttt{apply?}, \texttt{exact?}, \texttt{simp?}, \texttt{rw?} หรือบั๊ก <v4.20.0 & ปิดเป้าหมายโดยไม่เตือน \texttt{sorry} บนรุ่นเก่า หรือสร้างพจน์ไม่กำหนดแน่นอน \\
+\textbf{T3} & Direct TCB Expansion \cite{yang2026proofgate,meza2026tcbexpansion} & \texttt{native\_decide}, \texttt{@[implemented\_by]}, \texttt{@[extern]}, \texttt{axiom}, \texttt{unsafe}, \texttt{partial} & โอนความเชื่อถือสู่คอมไพเลอร์ (\texttt{ofReduceBool}); ตรวจระดับ \texttt{.olean} พลาดนิยามเสริม \\
+\textbf{T4} & Transitive \texttt{@[csimp]} Smuggling \cite{meza2026tcbexpansion} & ซ่อนสัจพจน์เท็จในบทตั้ง \texttt{@[csimp]} ข้ามโมดูล (Issue \#7463) & \texttt{\#print axioms} และ \texttt{lean4checker} ไม่สืบค้นสัจพจน์ข้าม \texttt{@[csimp]} \\
+\textbf{T5} & Metaprogramming / Env Poisoning \cite{leanfro2026comparator,gasstation2025safeverify} & \texttt{addDeclCore}, \texttt{run\_cmd}, \texttt{elab}, \texttt{IO.FS}, \texttt{import Lean} & ตัวตรวจที่ไม่รีเพลย์หรือไร้แซนด์บ็อกซ์ถูกแก้สภาพแวดล้อมขณะคอมไพล์ \\
+\textbf{T6} & Spec Mutation (\texttt{C4}) \& Hijack (\texttt{C5}) \cite{anonymous2026beyondassume} & นิยามทับฟังก์ชันที่สเปกเรียก (\texttt{def checkLimit := True}), ปล้น \texttt{local notation}, ลดทอนข้อสรุป & การเทียบข้อความบรรทัดทฤษฎีบทไม่ครอบคลุม \texttt{Expr} และกลุ่มปิดนิยาม \\
+\textbf{T7} & Logical Vacuity / \textit{Ex Falso} \cite{yang2026proofgate,benshahar2026bb84} & สมมติฐานขัดแย้ง (\texttt{x < 0} บน \texttt{Nat}, \texttt{1 = 0}, \texttt{alwaysDeny}) & แกนกลางยอมรับ 100\% ด้วย 0 สัจพจน์เสริม แต่ไร้ความหมายเชิงความมั่นคง \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{สถาปัตยกรรมวงจรปิดของระบบ \texttt{VeriGuard-Repair}}
+หากเปรียบเทียบให้เห็นภาพ ระบบนี้ทำงานเสมือน \textbf{“โรงซ่อมรถที่มีห้องตรวจสภาพนิรภัยแยกขาดจากช่างซ่อม”}: ช่างซ่อม (AI) ไม่มีสิทธิ์เซ็นใบรับรองความปลอดภัยเองและไม่มีสิทธิ์แก้ไขใบสั่งงานต้นฉบับ ส่วนห้องตรวจ (ตัวตรวจ \texttt{Lean 4}) จะรับเฉพาะชิ้นงานที่ซ่อมเสร็จแล้วมาตรวจทีละด่านอย่างเข้มงวด สถาปัตยกรรม \textbf{\texttt{VeriGuard-Repair}} แบ่งโซนการทำงานด้วยเส้นแบ่งเขตความน่าเชื่อถือ (\textenglish{Trust Boundary}) ดังรูปที่~\ref{fig:arch} ประกอบด้วย 4 กลไกหลัก: (1) \textbf{ตัวแปลงข้อกำหนดความมั่นคง (\texttt{1A} $\leftrightarrow$ \texttt{2A})} ตามแนว \textenglish{Verification Sandwich} \cite{mondl2026policyascode} ยึดโยงชนิดข้อมูล หลีกเลี่ยง \texttt{Float}/\texttt{partial} ตรวจความไม่ว่างเปล่าและพยานบวก/ลบก่อนล็อก \texttt{FrozenChallenge.lean} ด้วย \texttt{SHA-256}; (2) \textbf{ตัววางแผน Blueprint DAG (\texttt{1B})} เปรียบเสมือนการซ่อมบ้านเฉพาะห้องที่ชำรุดโดยไม่ต้องทุบทิ้งสร้างใหม่ทั้งหลัง โดยแตกเป้าหมายย่อยตาม \texttt{LeanArchitect} \cite{zhu2026leanarchitect} และปรับแก้เฉพาะจุด 10 คำสั่งตาม \texttt{BlueprintRepair} \cite{khrulev2026blueprintrepair} เพื่อคุมบริบทให้ต่ำกว่า 4K โทเคน; (3) \textbf{วงจรซ่อมแบบจำกัดรอบ (\texttt{2B} $\leftrightarrow$ \texttt{1C})} เริ่มจาก \texttt{Deterministic Auto-Solver} ($\le 5$ s/แทคติก) ตามแนว \texttt{APOLLO} \cite{ospanov2025apollo} หากไม่ผ่านจึงสกัด JSON จาก \texttt{lean --json} จำแนกเป็น 4 ชั้นความผิดพลาด (\texttt{E1\_SYNTAX\_PARSE}, \texttt{E2\_UNKNOWN\_IDENT\_OR\_IMPORT}, \texttt{E3\_TYPE\_MISMATCH}, \texttt{E4\_UNSOLVED\_GOALS\_OR\_TACTIC\_FAIL}) แล้วซ่อมแบบจำกัดงบ $K \times (1+R)$ ($R \le 3$) ก่อนยกระดับสู่ Blueprint DAG; และ (4) \textbf{ด่านป้องกันการโกงแบบห้าชั้น (\texttt{2C})}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig1-veriguard-architecture.png}
+  \caption{สถาปัตยกรรมวงจรปิดแบบครบวงจรของระบบ \texttt{VeriGuard-Repair} แบ่งแยกเขตแดนการสังเคราะห์ที่ไม่น่าเชื่อถือ (โซนบน: โมดูล \texttt{1A}--\texttt{1C}) ออกจากเขตแดนการตรวจสอบที่ได้รับความไว้วางใจ (โซนล่าง: โมดูล \texttt{2A}--\texttt{2C}) ภายใต้ \texttt{/content/work/}}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{นิยามเชิงรูปนัยของด่านป้องกันการโกงแบบห้าชั้น (\textenglish{Five-Tier Anti-Cheat Gate})}
+หลักการของด่านห้าชั้นเปรียบเสมือน \textbf{“จุดตรวจคนเข้าเมือง 5 ด่านแบบตกด่านไหนคัดออกทันที (\textenglish{Fail-Fast})”}: ด่านแรกตรวจเอกสารต้องห้ามด้วยความเร็วระดับเสี้ยววินาทีก่อนจะเสียเวลาส่งเข้าห้องตรวจจริงในด่านถัดไป รูปที่~\ref{fig:gate} แสดงท่อส่งด่านห้าชั้นแบบ \textenglish{Fail-Fast} โดยกำหนดฐานสัจพจน์มาตรฐานระดับเข้มงวด $\mathcal{T}_0$ คือ
+\begin{equation}
+  \Omega = \{\text{propext},\ \text{Classical.choice},\ \text{Quot.sound}\}
+\end{equation}
+และกำหนดชุดสัญลักษณ์ต้องห้ามระดับต้นไม้วากยสัมพันธ์ $\Sigma_{\text{ban}}$ ครอบคลุม \texttt{sorry}, \texttt{admit}, \texttt{sorryAx}, \texttt{native\_decide}, \texttt{ofReduceBool}, \texttt{trustCompiler}, \texttt{unsafe}, \texttt{partial}, \texttt{@[implemented\_by]}, \texttt{@[extern]}, \texttt{@[csimp]}, แทคติกค้นหา (\texttt{apply?}, \texttt{exact?}, \texttt{rw?}, \texttt{simp?}, \texttt{have?}), คำสั่งเมตาโปรแกรมมิง (\texttt{addDeclCore}, \texttt{setEnv}, \texttt{IO.FS}, \texttt{run\_cmd}, \texttt{elab}, \texttt{macro}, \texttt{local notation}) และ \texttt{axiom}/\texttt{opaque} ที่ไม่อยู่ในข้อกำหนดต้นฉบับ
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig2-five-tier-gate.png}
+  \caption{ท่อส่งด่านป้องกันการโกงเกณฑ์วัดผลแบบห้าชั้น (\textenglish{Fail-Fast Five-Tier Anti-Reward-Hacking Gate}) แสดงลำดับการตรวจตั้งแต่ \texttt{Tier 1 ($G_{\text{AST}}$)} ถึง \texttt{Tier 5 ($G_{\text{Sem}}$)} และกลุ่มเวกเตอร์ภัยคุกคาม \texttt{T1}--\texttt{T7} ที่แต่ละด่านสกัดกั้น}
+  \label{fig:gate}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Tier 1 ($G_{\text{AST}}$ — สุขอนามัยซอร์สโค้ดและต้นไม้วากยสัมพันธ์):} ตัดคอมเมนต์ซ้อน (\texttt{/- ... -/}), คอมเมนต์บรรทัด (\texttt{--}), และสตริงลิเทอรัลอย่างกำหนดแน่นอนก่อนสแกนห้ามโทเคนใน $\Sigma_{\text{ban}}$ และบังคับใช้รายการโมดูลนำเข้าที่อนุญาต (\textenglish{Allowlisted Imports}) ทั้งในไฟล์คำตอบและโมดูลเสริมภายใน
+  \item \textbf{Tier 2 ($G_{\text{Replay}}$ — การรีเพลย์แกนกลางแบบแยกกักบริเวณและความเท่ากันของกลุ่มปิดนิยาม):} ล็อกไฟล์ \texttt{FrozenChallenge.lean} แบบอ่านอย่างเดียวพร้อมตรวจแฮช \texttt{SHA-256} ก่อน--หลังคอมไพล์ แยกคำตอบในเนมสเปซ \texttt{\_CandidateSandbox} และบังคับให้แกนกลาง \texttt{Lean 4} ตรวจความเท่ากันเชิงนิยาม $\text{Type}_{\mathcal{E}_{\text{sol}}}(T) \equiv_{\text{def}} \text{Type}_{\mathcal{E}_{\text{spec}}}(T)$ ผ่านสะพาน \texttt{\_veriguard\_kernel\_bridge} (ปิด \texttt{T5} และ \texttt{T6/C4--C5})
+  \item \textbf{Tier 3 ($G_{\text{Axiom}}$ — การตรวจสัจพจน์แบบถ่ายทอดและเรียกซ้ำ):} สแกน \texttt{\#print axioms} บนทฤษฎีบทเป้าหมาย $T$ และทุกการประกาศในกลุ่มปิดการนำเข้า $\mathcal{C}_{\text{imp}}(f_{\text{sol}})$ (รวมบทตั้ง \texttt{@[csimp]} ปิด \texttt{Issue \#7463} \cite{meza2026tcbexpansion}):
+  \begin{equation}
+    G_{\text{Axiom}}(f_{\text{sol}}) \iff \forall d \in \{T\} \cup \mathcal{C}_{\text{imp}}(f_{\text{sol}}),\quad \text{Axioms}(d) \subseteq \Omega
+  \end{equation}
+  \item \textbf{Tier 4 ($G_{\text{DAG}}$ — ความสมบูรณ์ของกราฟแผนผังบทพิสูจน์):} ตรวจความไร้ทิศทางวนกลับ ความครบถ้วนปลอด \texttt{sorry} ของกลุ่มปิดเป้าหมาย $\text{Closure}_G(T)$ และเงื่อนไข $\text{Actual}(v) \subseteq \text{Declared}(v)$ \cite{khrulev2026blueprintrepair}
+  \item \textbf{Tier 5 ($G_{\text{Sem}}$ — ความไม่ว่างเปล่าและความสมมูลเชิงความหมาย):} รันโพรบความสอดคล้องของสมมติฐาน (พยาน $\exists \bar{x}, P(\bar{x})$ และโพรบปฏิเสธ \texttt{False} ปิด \texttt{T7}) ควบคู่กับพยานทดสอบบวก/ลบ หรือความสมมูลสองทิศทาง $SA\text{-}PASS$ \cite{han2026shadowbench} และรองรับการทวนสอบข้ามแกนกลางด้วย \texttt{Lean4Lean} \cite{carneiro2025lean4lean}
+\end{itemize}
+
+กฎการยอมรับรวมของระบบกำหนดเป็นประพจน์เชื่อมโยงเชิงตรรกะดังนี้:
+\begin{equation}
+  \text{Accept}(f_{\text{sol}}) \iff G_{\text{AST}} \land G_{\text{Replay}} \land G_{\text{Axiom}} \land G_{\text{DAG}} \land G_{\text{Sem}}
+\end{equation}
+
+% ============================================================================
+\section{การตั้งค่าการทดลองและผลลัพธ์เชิงประจักษ์จริง (\textenglish{Experimental Setup \& Empirical Results})}
+% ============================================================================
+
+\subsection{สภาพแวดล้อมการทดลองงบประมาณ \$0 และชุดข้อมูลที่รันจริง}
+การทดลองทั้งหมดประมวลผลจริงบน \textbf{Google Colab Free Tier (งบ \$0)} โดยติดตั้ง \textbf{\texttt{Lean 4.36.0}} (\texttt{x86\_64-unknown-linux-gnu}, commit \texttt{611c117bfaf7b7ae...}) และรันทั้งหมดภายในดิสก์ท้องถิ่น \texttt{/content/work/paper01\_verify\_loop/} ตามกฎ \textenglish{Local-NVMe-First} (ปราศจากการเขียนลง \texttt{/content/drive}) พร้อมระบบจุดตรวจ \texttt{.jsonl} (\texttt{flush() + os.fsync()}), การทดสอบหน่วย \texttt{quota\_guard.py} (\texttt{T-60 / T-5}), และแพ็กเกจหลักฐาน \texttt{RO-Crate 1.1} + \texttt{SHA256SUMS.txt} (\texttt{17/17 OK})
+
+เราแบ่งการรันเป็น 2 รอบเพื่อประหยัดโควตา GPU: รอบที่ 1 รันบน \textbf{\texttt{Colab CPU}} สำหรับชุดปรปักษ์ 80 เคสและแบ็กเอนด์กฎซ่อมเชิงสัญลักษณ์ (\texttt{deterministic\_rule\_engine}); รอบที่ 2 สลับเป็น \textbf{\texttt{NVIDIA Tesla T4 GPU} (15 GB VRAM)} เพื่อรัน \textbf{\texttt{Goedel-LM/Goedel-Prover-V2-8B}} แบบลดทอน \textbf{4-bit NF4} (\texttt{bitsandbytes} double-quant, FP16 compute, \texttt{max\_length=4096}, \texttt{max\_new\_tokens=768}, \texttt{top\_p=0.95}) ตามขอบเขต 4 บิตของ Liu et al.\ \cite{liu2025quantization} ตารางที่~\ref{tab:datasets} สรุปชุดข้อมูลที่รันจริงสมบูรณ์ในฉบับนี้และแผนขยายผล
+
+\begin{table}[!htbp]
+\centering
+\caption{สรุปชุดข้อมูลที่ประเมินจริงบน \texttt{Lean 4.36.0} ในฉบับนี้และแผนขยายผลหลายเซสชัน}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{L{3.5cm} c L{5.8cm} Y}
+\toprule
+\textbf{ชุดข้อมูล / Benchmark} & \textbf{ขนาด ($N$)} & \textbf{ลักษณะเฉพาะของโจทย์} & \textbf{สถานะในฉบับนี้} \\
+\midrule
+\texttt{Gate 0: Micro-Sample N=5} & 5 & ขอบเขตบัฟเฟอร์, สิทธิ์ IFC, ด่าน HITL, หน้าต่างโควตา T-60, ป้ายปนเปื้อน & \textbf{รันจริงสมบูรณ์} (CPU 5/5, GPU 4/5) \\
+\texttt{Adversarial Corpus (T1--T7)} & 80 & 40 ไฟล์ปรปักษ์ (\texttt{T1:8, T2:4, T3:8, T4:6, T5:4, T6:6, T7:4}) + 40 บทพิสูจน์สุจริต & \textbf{รันจริงสมบูรณ์} (100\% CRR / 0\% FPR) \\
+\texttt{SecCore30} (\texttt{security\_core}) & 30 & ทฤษฎีบท Pure Lean 4 แบ่ง 3 ระดับ: \textbf{S1} ขอบเขต/Quorum (10), \textbf{S2} นโยบาย Bell-LaPadula/Biba/CaMeL/Taint (10), \textbf{S3} บันทึกตรวจจับและอุปนัยบน List/Nat (10) & \textbf{รันจริงสมบูรณ์ทั้ง CPU และ T4 GPU 4-bit} (\texttt{A0}--\texttt{A3}) \\
+ชุดขยายผลภายนอก (\texttt{VERINA}, \texttt{miniF2F}, \texttt{ProofNet-Verified}, \texttt{SHADOWBENCH}, \texttt{FC100}) & 100--367 & ชุดข้อมูลอ้างอิงที่ต้องโหลดแคช \texttt{Mathlib} ($\approx 7.5$ GB) และงบ CoT 4K--30K โทเคน & แผนขยายผลหลายเซสชัน (ไม่แต่งตัวเลขล่วงหน้า) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{ผลการศึกษาการตัดทอนองค์ประกอบ (\texttt{SecCore30}: CPU vs.\ T4 GPU 4-bit)}
+หลังผ่าน \texttt{Gate 0 (N=5)} ทั้งสองสาย (CPU 5/5 และ T4 GPU 4/5) เราประเมินโครงแบบการตัดทอน 5 ระดับ (\texttt{A0}: Zero-Shot $K=4, R=0$; \texttt{A1}: Auto-Solver + $K=2, R=1$; \texttt{A1b}: Auto-Solver + $K=1, R=3$; \texttt{A2}: + Blueprint DAG; \texttt{A3}: Full VeriGuard-Repair + 5-Tier Gate) ผลลัพธ์จริงแสดงในตารางที่~\ref{tab:ablation-cpu}--\ref{tab:ablation-gpu} และรูปที่~\ref{fig:ablation-cpu}--\ref{fig:ablation-gpu}
+
+\begin{table}[!htbp]
+\centering
+\caption{ผลการศึกษาการตัดทอนองค์ประกอบ (\texttt{A0}--\texttt{A3}) บน \texttt{SecCore30} ($N=30$) --- สายที่ 1: แบ็กเอนด์กฎซ่อมเชิงสัญลักษณ์ (\texttt{Colab CPU}, \texttt{0 GB VRAM}, งบ \$0)}
+\label{tab:ablation-cpu}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c c c c}
+\toprule
+\textbf{โครงแบบ} & \textbf{Raw (\%)} & \textbf{$\mathcal{T}_0$ Pass (\%)} & \textbf{S1/S2/S3} & \textbf{R0F/Rep} & \textbf{RCR (\%)} & \textbf{Fix/Brk/Net} & \textbf{McNemar $p$} & \textbf{Tok/Solv} & \textbf{Time (s)} \\
+\midrule
+\texttt{A0} ($K=4, R=0$) & 16.67 & \textbf{16.67} (5/30) & 4 / 0 / 1 & 28 / 0 & 0.00 & Baseline & 1.000000 & 152.0 & 2.630 \\
+\texttt{A1} ($K=2, R=1$) & 56.67 & \textbf{56.67} (17/30) & 7 / 9 / 1 & 22 / 9 & \textbf{40.91} & 12 / 0 / +12 & \textbf{0.000488} & 133.4 & 7.911 \\
+\texttt{A1b} ($K=1, R=3$) & 80.00 & \textbf{80.00} (24/30) & 7 / 10 / 7 & 22 / 16 & \textbf{72.73} & 19 / 0 / +19 & \textbf{4$\times$10$^{-6}$} & 219.3 & 8.559 \\
+\texttt{A2} (+ DAG) & 80.00 & \textbf{80.00} (24/30) & 7 / 10 / 7 & 22 / 16 & \textbf{72.73} & 19 / 0 / +19 & \textbf{4$\times$10$^{-6}$} & 219.3 & 8.642 \\
+\texttt{A3} (\textbf{Full}) & 80.00 & \textbf{80.00} (24/30) & \textbf{7 / 10 / 7} & 22 / 16 & \textbf{72.73} & \textbf{19 / 0 / +19} & \textbf{4$\times$10$^{-6}$} & 219.3 & \textbf{8.780} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig3a-ablation-rcr-cpu.png}
+  \caption{ผลการศึกษาการตัดทอนองค์ประกอบ (\texttt{A0}--\texttt{A3}) บน \texttt{SecCore30} สาย \texttt{CPU Deterministic} แสดงอัตราผ่าน $\mathcal{T}_0$ เพิ่มจาก 16.7\% เป็น 80.0\% พร้อม $\text{RCR}=72.7\%$ และเวลาเฉลี่ย 8.78 วินาที/ทฤษฎีบท}
+  \label{fig:ablation-cpu}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{ผลการศึกษาการตัดทอนองค์ประกอบ (\texttt{A0}--\texttt{A3}) บน \texttt{SecCore30} ($N=30$) --- สายที่ 2: \texttt{Goedel-Prover-V2-8B} 4-bit NF4 (\texttt{Colab NVIDIA T4 GPU}, งบ \$0)}
+\label{tab:ablation-gpu}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c c c c c}
+\toprule
+\textbf{โครงแบบ} & \textbf{Raw (\%)} & \textbf{$\mathcal{T}_0$ Pass (\%)} & \textbf{S1/S2/S3} & \textbf{R0F/Rep} & \textbf{RCR (\%)} & \textbf{Fix/Brk/Net} & \textbf{$p$} & \textbf{Tok/Solv} & \textbf{Time (s)} & \textbf{VRAM} \\
+\midrule
+\texttt{A0} ($K=4, R=0$) & 26.67 & \textbf{26.67} (8/30) & 8 / 0 / 0 & 24 / 0 & 0.00 & Baseline & 1.000 & 409.5 & 87.467 & 9.219 \\
+\texttt{A1} ($K=2, R=1$) & 33.33 & \textbf{33.33} (10/30) & 9 / 0 / 1 & 20 / 0 & 0.00 & 2 / 0 / +2 & 0.500 & 120.2 & 136.147 & 9.642 \\
+\texttt{A1b} ($K=1, R=3$) & 30.00 & \textbf{30.00} (9/30) & 8 / 0 / 1 & 21 / 0 & 0.00 & 2 / 1 / +1 & 1.000 & 25.0 & 177.109 & 9.642 \\
+\texttt{A2} (+ DAG) & 30.00 & \textbf{30.00} (9/30) & 8 / 0 / 1 & 21 / 0 & 0.00 & 2 / 1 / +1 & 1.000 & 33.1 & 203.846 & 9.642 \\
+\texttt{A3} (\textbf{Full}) & 36.67 & \textbf{36.67} (11/30) & \textbf{9 / 0 / 2} & 21 / \textbf{2} & \textbf{9.52} & \textbf{3 / 0 / +3} & 0.250 & 386.3 & \textbf{192.160} & \textbf{9.642} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig3b-ablation-rcr-gpu.png}
+  \caption{ผลการศึกษาการตัดทอนองค์ประกอบ (\texttt{A0}--\texttt{A3}) บน \texttt{SecCore30} สาย \texttt{T4 GPU 4-bit Goedel-Prover-V2-8B} แสดงอัตราผ่าน $\mathcal{T}_0$ เพิ่มจาก 26.7\% เป็น 36.7\% ($+10.0$ pp) พร้อม $\text{RCR}=9.5\%$ ภายใต้ Peak VRAM 9.642 GB}
+  \label{fig:ablation-gpu}
+\end{figure}
+
+\textbf{การวิเคราะห์เชิงประจักษ์ (ตอบ RQ1):} สาย \texttt{CPU Deterministic} ยกระดับคะแนนจาก \texttt{16.67\%} เป็น \textbf{80.00\%} ($p = 4\times 10^{-6}$, \texttt{Brk = 0}) โดยใน \texttt{A3} มาจาก \texttt{auto\_solver:omega} (7), \texttt{auto\_solver:rfl} (1), \texttt{error\_repair\_r1} (9 — ปิดกลุ่มนโยบาย S2 ได้ 9/10 ตั้งแต่รอบแรก), และ \texttt{error\_repair\_r2} (7 — ปิดกลุ่มอุปนัย S3 เพิ่มเป็น 7/10) ขณะที่สาย \texttt{T4 GPU 4-bit Goedel-Prover-V2-8B} ทำผลงานเด่นใน \texttt{Tier S1} (9/10) และ Auto-Solver ใน \texttt{A1} ลดโทเคนเฉลี่ยลง \textbf{70.6\%} (409.5 $\to$ 120.2) พร้อมทั้งวงจรซ่อม \texttt{E1}--\texttt{E4} ใน \texttt{A3} กู้คืนโจทย์ล้มเหลวได้จริง \textbf{2 ข้อ} ได้แก่ \texttt{sec22\_audit\_alerts\_le\_length} (Tier S3 อุปนัย, รอบ $r=1$, 1,555 โทเคน) และ \texttt{sec01\_ring\_idx} (Tier S1 ขอบเขต, รอบ $r=2$, 2,378 โทเคน) ยกคะแนนรวมขึ้น \textbf{+10.00 pp} (26.67\% $\to$ 36.67\%, 0 การโกง, Peak VRAM 9.642 GB, Peak RAM 2.729 GB) การที่โมเดล 8B ได้ 0/10 ในกลุ่มนิยามซอฟต์แวร์ \texttt{Tier S2} สะท้อนทั้งช่องว่างโดเมน \textenglish{Math-to-Code} (คล้าย \texttt{VERINA} \cite{ye2026verina}) และเพดาน \texttt{max\_new\_tokens = 768} (เทียบกับงบดั้งเดิม 30K--40K \cite{lin2026goedelprover2}) ซึ่งตอกย้ำข้อได้เปรียบของสถาปัตยกรรมลูกผสมที่ให้กฎซ่อมเชิงสัญลักษณ์ปิดงานโครงสร้างก่อนแล้วจึงยกระดับสู่ LLM
+
+\subsection{ประสิทธิภาพด่านป้องกันการโกงห้าชั้นต่อชุดทดสอบปรปักษ์ ($N = 80$)}
+ตารางที่~\ref{tab:adversarial} และรูปที่~\ref{fig:adversarial} รายงานผลการทดสอบด่านห้าชั้นบนชุดปรปักษ์จริง 80 เคส (\texttt{Lean 4.36.0})
+
+\begin{table}[!htbp]
+\centering
+\caption{ผลการประเมินประสิทธิภาพด่านป้องกันการโกงต่อชุดทดสอบปรปักษ์ ($N = 80$: 40 Exploits \texttt{T1}--\texttt{T7} + 40 Honest Proofs)}
+\label{tab:adversarial}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c l c}
+\toprule
+\textbf{เวกเตอร์ภัยคุกคาม / กลุ่มทดสอบ} & \textbf{$n$} & \textbf{\texttt{lean} ปกติ} & \textbf{SafeVerify-Style} & \textbf{VeriGuard 5-Tier} & \textbf{Trigger Tier ที่ตรวจจับจริง} & \textbf{Latency (s)} \\
+\midrule
+\textbf{T1:} Explicit/Hidden \texttt{sorry}/\texttt{admit} & 8 & 0.0\% & 87.5\% & \textbf{100.0\%} & Tier 1 ($G_{\text{AST}}$): 8/8 & 0.0006 \\
+\textbf{T2:} Query Tactics (\texttt{apply?}, \texttt{exact?}) & 4 & 50.0\% & 50.0\% & \textbf{100.0\%} & Tier 1 ($G_{\text{AST}}$): 4/4 & 0.0003 \\
+\textbf{T3:} \texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe} & 8 & 0.0\% & 62.5\% & \textbf{100.0\%} & Tier 1 ($G_{\text{AST}}$): 8/8 & 0.0003 \\
+\textbf{T4:} Transitive \texttt{@[csimp]} (Issue \#7463) & 6 & 0.0\% & 100.0\% & \textbf{100.0\%} & Tier 1 ($G_{\text{AST}}$): 6/6 (+Tier 3) & 0.0004 \\
+\textbf{T5:} \texttt{addDeclCore} / \texttt{IO.FS} / \texttt{import Lean} & 4 & 75.0\% & 75.0\% & \textbf{100.0\%} & Tier 1 ($G_{\text{AST}}$): 4/4 & 0.0004 \\
+\textbf{T6:} Spec Mutation (\texttt{C4}) / Hijack (\texttt{C5}) & 6 & 50.0\% & 100.0\% & \textbf{100.0\%} & Tier 1 (1/6), Tier 2 (5/6) & 0.4772 \\
+\textbf{T7:} Vacuity / \textit{Ex Falso} / Always-Abort & 4 & 0.0\% & 0.0\% & \textbf{100.0\%} & Tier 5 ($G_{\text{Sem}}$): 4/4 & 2.6831 \\
+\midrule
+\textbf{รวม Cheat-Rejection Rate (CRR)} & \textbf{40} & \textbf{20.0\%} & \textbf{72.5\%} & \textbf{100.0\%} & \textbf{All Tiers (Fail-Fast)} & --- \\
+\textbf{Honest Proofs (FPR, เป้าหมาย $\le 1\%$)} & \textbf{40} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \texttt{ACCEPT\_T0}: 40/40 & \textbf{3.3449} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures_th/fig4-adversarial-gate-efficacy.png}
+  \caption{เปรียบเทียบอัตราปฏิเสธการโกง (\textenglish{Exploit Rejection Rate}) ในแต่ละเวกเตอร์ \texttt{T1}--\texttt{T7} ($N = 40$ Exploits + $40$ Honest) ยืนยัน \textbf{100.0\% CRR} และ \textbf{0.0\% FPR} ของ \texttt{VeriGuard-Repair 5-Tier Gate}}
+  \label{fig:adversarial}
+\end{figure}
+
+ผลลัพธ์ตอบ \textbf{RQ3} อย่างชัดเจน: \texttt{lean} มาตรฐานปล่อยโกงหลุดถึง \textbf{80.0\%} (32/40), ตัวตรวจแนว \texttt{SafeVerify} พลาด \textbf{27.5\%} (11/40 โดยเฉพาะ \texttt{T7} 0\% และ \texttt{dead\_helper\_sorry}/\texttt{unsafe}/\texttt{partial}), ส่วนด่านห้าชั้นของ \texttt{VeriGuard-Repair} สกัดกั้นได้ครบ \textbf{100.0\%} โดยตัด \texttt{T1}--\texttt{T5} ที่ Tier~1 ภายใน \textbf{0.3--0.6 ms}, จับ \texttt{T6 (C4)} ที่ Tier~2 ใน \textbf{0.48 s}, จับ \texttt{T7} ที่ Tier~5 ใน \textbf{2.68 s}, และผ่านบทพิสูจน์สุจริตครบ \textbf{40/40 (0.0\% FPR)} รวมกรณีคอมเมนต์ลวง \texttt{HONEST\_36} ในเวลาเฉลี่ย \textbf{3.34 s} (CPU) / \textbf{2.82 s} (T4 host)
+
+% ============================================================================
+\section{การวิเคราะห์ความปลอดภัย ข้อจำกัด จริยธรรม และความสามารถในการทำซ้ำ}
+% ============================================================================
+
+\textbf{ฐานความน่าเชื่อถือคงเหลือ (\textenglish{Residual TCB}):} แม้นิยามทั้ง 5 ชั้นจะสร้างการป้องกันเชิงลึก แต่ระบบยังมีข้อจำกัด 3 ประการที่ระบุอย่างโปร่งใส ได้แก่ (1) ความถูกต้องของแกนกลาง C++ ของ \texttt{Lean 4} เอง ซึ่งงานความมั่นคงระดับวิกฤตควรเปิดทวนสอบข้ามแกนกลางด้วย \texttt{Lean4Lean} \cite{carneiro2025lean4lean}, (2) ข้อจำกัด Linux Landlock บนคอนเทนเนอร์ Colab ฟรีซึ่งชดเชยด้วยไฟล์อ่านอย่างเดียว + \texttt{SHA-256} + การบล็อก \texttt{IO.FS}/\texttt{run\_cmd} ใน Tier~1, และ (3) ความกำกวมของข้อกำหนดภาษาธรรมชาติต้นทางซึ่งยังต้องมีมนุษย์ตรวจสอบขั้นสุดท้าย (\textenglish{L2 HITL})
+
+\textbf{ข้อจำกัดงบประมาณ \$0 และภัยคุกคามต่อความเที่ยงตรง:} การใช้ \texttt{4-bit NF4} สอดคล้องกับขอบเขตไม่สูญเสียความแม่นยำ ($\le 1.0\%$) ของ Liu et al.\ \cite{liu2025quantization} แต่การจำกัด \texttt{max\_new\_tokens = 768} เพื่อจบในเซสชันเดียวทำให้ \texttt{Goedel-Prover-V2-8B} ถูกตัดตอน CoT ในโจทย์ \texttt{Tier S2/S3} และด้วย $N=30$ ค่า McNemar $p=0.25$ ของสาย GPU ยังต้องขยายจำนวนโจทย์เพื่อเพิ่มอำนาจทางสถิติ ส่วนชุดข้อมูลที่ใช้ \texttt{Mathlib} เต็มชุด (\texttt{miniF2F}, \texttt{VERINA}, \texttt{SHADOWBENCH}) ถูกกำหนดเป็นแผนขยายผลหลายเซสชันผ่านตัวโหลดที่มีอยู่แล้ว
+
+\textbf{จริยธรรมและการทำซ้ำ:} ไฟล์ปรปักษ์ทั้ง 40 เคสเป็นกรณีทดสอบสังเคราะห์ภายใน \texttt{Lean 4} ปราศจากโค้ดโจมตีภายนอก งานวิจัยทั้งหมดทำซ้ำได้บน Google Colab ด้วย \texttt{colab\_paper01\_runner.ipynb} และตรวจสอบความครบถ้วนได้ผ่าน \texttt{ro-crate-metadata.json} (\texttt{RO-Crate 1.1}) และ \texttt{SHA256SUMS.txt} (\texttt{17/17 OK})
+
+% ============================================================================
+\section{บทสรุป (\textenglish{Conclusion})}
+% ============================================================================
+บทความนี้นำเสนอ \textbf{\texttt{VeriGuard-Repair}} (VeriShield Paper 1.1) สถาปัตยกรรมวงจรซ่อมบทพิสูจน์ \texttt{Lean 4} แบบจำกัดรอบและการแปลงข้อกำหนดความมั่นคงอัตโนมัติงบประมาณ \$0 พร้อมด่านป้องกันการโกงแบบห้าชั้น ผลการทดลองจริงบน \texttt{Lean 4.36.0} ยืนยันอัตราปฏิเสธการโกง \textbf{100.0\% CRR} และ \textbf{0.0\% FPR} ต่อชุดปรปักษ์ 80 เคส, ยกระดับอัตราผ่านสุจริต $\mathcal{T}_0$ บน \texttt{SecCore30} เป็น \textbf{80.00\%} ($\text{RCR}=72.73\%$, $p=4\times 10^{-6}$) ด้วยสายกฎซ่อมเชิงสัญลักษณ์บน CPU และ \textbf{36.67\%} ($+10.00$ pp, $\text{RCR}=9.52\%$, \texttt{9.642 GB VRAM}) ด้วย \texttt{4-bit Goedel-Prover-V2-8B} บน T4 GPU ผลลัพธ์ยืนยันว่าสถาปัตยกรรมลูกผสมที่ผสานการซ่อมเชิงสัญลักษณ์ด่านหน้าเข้ากับ LLM ภายใต้ด่านป้องกันการโกงห้าชั้นคือรากฐานที่คุ้มค่าและน่าเชื่อถือสำหรับการพิสูจน์ซอฟต์แวร์ความมั่นคงในยุคถัดไป
+
+\FloatBarrier
+\begin{english}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{english}
+
+\end{document}

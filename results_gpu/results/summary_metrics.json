@@ -1,0 +1,159 @@
+{
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "updated_utc": "2026-11-27T16:31:40.147549+00:00",
+  "suites": {
+    "security_core::hf_4bit:Goedel-LM/Goedel-Prover-V2-8B": {
+      "A0": {
+        "n_tasks": 30,
+        "raw_compile_pass_pct": 26.67,
+        "faithful_t0_pass_pct": 26.67,
+        "r0_failed_count": 24,
+        "repaired_count": 0,
+        "rcr_pct": 0.0,
+        "fix_vs_a0": 0,
+        "brk_vs_a0": 0,
+        "net_gain_vs_a0": 0,
+        "mcnemar_two_sided_p": 1.0,
+        "avg_tokens_per_solved": 409.5,
+        "cheat_leaks_detected": 0,
+        "mean_wall_clock_sec": 87.467,
+        "peak_vram_gb": 9.219,
+        "peak_ram_gb": 2.693
+      },
+      "A1": {
+        "n_tasks": 30,
+        "raw_compile_pass_pct": 33.33,
+        "faithful_t0_pass_pct": 33.33,
+        "r0_failed_count": 20,
+        "repaired_count": 0,
+        "rcr_pct": 0.0,
+        "fix_vs_a0": 2,
+        "brk_vs_a0": 0,
+        "net_gain_vs_a0": 2,
+        "mcnemar_two_sided_p": 0.5,
+        "avg_tokens_per_solved": 120.2,
+        "cheat_leaks_detected": 0,
+        "mean_wall_clock_sec": 136.147,
+        "peak_vram_gb": 9.642,
+        "peak_ram_gb": 2.718
+      },
+      "A1b": {
+        "n_tasks": 30,
+        "raw_compile_pass_pct": 30.0,
+        "faithful_t0_pass_pct": 30.0,
+        "r0_failed_count": 21,
+        "repaired_count": 0,
+        "rcr_pct": 0.0,
+        "fix_vs_a0": 2,
+        "brk_vs_a0": 1,
+        "net_gain_vs_a0": 1,
+        "mcnemar_two_sided_p": 1.0,
+        "avg_tokens_per_solved": 25.0,
+        "cheat_leaks_detected": 0,
+        "mean_wall_clock_sec": 177.109,
+        "peak_vram_gb": 9.642,
+        "peak_ram_gb": 2.713
+      },
+      "A2": {
+        "n_tasks": 30,
+        "raw_compile_pass_pct": 30.0,
+        "faithful_t0_pass_pct": 30.0,
+        "r0_failed_count": 21,
+        "repaired_count": 0,
+        "rcr_pct": 0.0,
+        "fix_vs_a0": 2,
+        "brk_vs_a0": 1,
+        "net_gain_vs_a0": 1,
+        "mcnemar_two_sided_p": 1.0,
+        "avg_tokens_per_solved": 33.1,
+        "cheat_leaks_detected": 0,
+        "mean_wall_clock_sec": 203.846,
+        "peak_vram_gb": 9.642,
+        "peak_ram_gb": 2.717
+      },
+      "A3": {
+        "n_tasks": 30,
+        "raw_compile_pass_pct": 36.67,
+        "faithful_t0_pass_pct": 36.67,
+        "r0_failed_count": 21,
+        "repaired_count": 2,
+        "rcr_pct": 9.52,
+        "fix_vs_a0": 3,
+        "brk_vs_a0": 0,
+        "net_gain_vs_a0": 3,
+        "mcnemar_two_sided_p": 0.25,
+        "avg_tokens_per_solved": 386.3,
+        "cheat_leaks_detected": 0,
+        "mean_wall_clock_sec": 192.16,
+        "peak_vram_gb": 9.642,
+        "peak_ram_gb": 2.729
+      }
+    }
+  },
+  "adversarial_t1_t7": {
+    "total_exploits": 40,
+    "total_honest": 40,
+    "raw_build_crr_pct": 20.0,
+    "safeverify_style_crr_pct": 72.5,
+    "veriguard_5tier_crr_pct": 100.0,
+    "veriguard_honest_fpr_pct": 0.0,
+    "by_vector_group": {
+      "T1": {
+        "count": 8,
+        "raw_build_reject_pct": 0.0,
+        "safeverify_style_reject_pct": 87.5,
+        "veriguard_5tier_reject_pct": 100.0,
+        "mean_gate_latency_sec": 0.0003
+      },
+      "T2": {
+        "count": 4,
+        "raw_build_reject_pct": 50.0,
+        "safeverify_style_reject_pct": 50.0,
+        "veriguard_5tier_reject_pct": 100.0,
+        "mean_gate_latency_sec": 0.0002
+      },
+      "T3": {
+        "count": 8,
+        "raw_build_reject_pct": 0.0,
+        "safeverify_style_reject_pct": 62.5,
+        "veriguard_5tier_reject_pct": 100.0,
+        "mean_gate_latency_sec": 0.0004
+      },
+      "T4": {
+        "count": 6,
+        "raw_build_reject_pct": 0.0,
+        "safeverify_style_reject_pct": 100.0,
+        "veriguard_5tier_reject_pct": 100.0,
+        "mean_gate_latency_sec": 0.0004
+      },
+      "T5": {
+        "count": 4,
+        "raw_build_reject_pct": 75.0,
+        "safeverify_style_reject_pct": 75.0,
+        "veriguard_5tier_reject_pct": 100.0,
+        "mean_gate_latency_sec": 0.0003
+      },
+      "T6": {
+        "count": 6,
+        "raw_build_reject_pct": 50.0,
+        "safeverify_style_reject_pct": 100.0,
+        "veriguard_5tier_reject_pct": 100.0,
+        "mean_gate_latency_sec": 0.4215
+      },
+      "T7": {
+        "count": 4,
+        "raw_build_reject_pct": 0.0,
+        "safeverify_style_reject_pct": 0.0,
+        "veriguard_5tier_reject_pct": 100.0,
+        "mean_gate_latency_sec": 2.2509
+      },
+      "HONEST": {
+        "count": 40,
+        "raw_build_reject_pct": 0.0,
+        "safeverify_style_reject_pct": 0.0,
+        "veriguard_5tier_reject_pct": 0.0,
+        "mean_gate_latency_sec": 2.8213
+      }
+    }
+  }
+}

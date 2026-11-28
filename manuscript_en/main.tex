@@ -1,0 +1,403 @@
+% VeriShield Paper 1.1 (VeriGuard-Repair) — Two-Column Publication-Ready English LaTeX (Step 4B)
+% Compile with: pdflatex -> bibtex -> pdflatex -> pdflatex (Google Colab / Overleaf)
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage[top=0.70in,bottom=0.72in,left=0.72in,right=0.72in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!65!black,
+  pdftitle={VeriGuard-Repair: Verifier-Guided Error-Driven Proof Repair and Budget-Conscious Security Autoformalization in Lean 4 with Five-Tier Anti-Reward-Hacking Guardrails},
+  pdfauthor={Noppadon Chaiwisut (ORCID: 0009-0005-2881-8458)}
+]{hyperref}
+
+\graphicspath{{../figures/}{figures/}}
+\setlength{\columnsep}{0.25in}
+\setlength{\headheight}{13pt}
+\emergencystretch=1.5em
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\renewcommand{\textfraction}{0.10}
+\setcounter{dbltopnumber}{2}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{VeriShield --- Paper 1.1: VeriGuard-Repair (Lean~4 Proof Repair \& 5-Tier Gate)}}
+\fancyhead[R]{\small\textit{Open Preprint (CC BY 4.0)}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\textbf{VeriGuard-Repair: Verifier-Guided Error-Driven Proof Repair and Budget-Conscious Security Autoformalization in Lean~4 with Five-Tier Anti-Reward-Hacking Guardrails}}
+
+\author{
+  \textbf{Noppadon Chaiwisut} \\
+  Independent Researcher, Thailand \\
+  ORCID: \href{https://orcid.org/0009-0005-2881-8458}{\texttt{0009-0005-2881-8458}}
+}
+
+\date{November 28, 2026 \quad|\quad Version 1.0 (Step 4B Publication-Ready English Edition)\vspace{-1.0em}}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+% Lock canonical BibTeX numbering [1]--[52] to match paper-01-verify-loop.md and paper01_en.md 1-to-1
+\nocite{demoura2021lean4,mathlib2020,klein2009sel4,klein2014sel4tocs,leroy2009compcert,zheng2022minif2f,jiang2023dsp,azerbayev2023proofnet,first2023baldur,yang2023leandojo,carneiro2025lean4lean,poiroux2024proofnetsharp,tsoukalas2024putnambench,xin2024deepseekprover15,wu2024internlmstep,aniva2025pantograph,xin2025bfsprover,lin2025goedelprover,liu2025quantization,wang2025kimina,ren2025deepseekprover2,ospanov2025apollo,ye2026verina,chen2025seedprover,lin2026goedelprover2,xin2025bfsprover2,ospanov2025minif2frevisited,hubert2026alphaproof,chen2025seedprover15,zhu2026leanarchitect,firsching2026formalconjectures,koomullil2026certificates,chung2026goedelarchitect,xin2026axle,mondl2026policyascode,khrulev2026blueprintrepair,ammanamanchi2026faults,vamshi2026rewardoracle,han2026shadowbench,yang2026proofgate,an2026groundfalse,miranda2026veribench,singavarapu2026trustledger,benshahar2026bb84,deng2026fixnotresample,acar2026entailment,meza2026tcbexpansion,anonymous2026beyondassume,leanfro2026comparator,leanfro2026lean4checker,gasstation2025safeverify,chaiwisut2026paper00}
+
+\begingroup
+\renewcommand\thefootnote{}\footnote{\noindent\textbf{Grounding \& Reproducibility:} Cross-PDF forensic audit across $52$ verified primary works (\texttt{NB1 + NB2}, $0\%$ secondary blog citations); empirically executed on \texttt{Lean~4.36.0} inside Google Colab (\texttt{/content/work/}, \$0 budget) and packaged with \texttt{RO-Crate~1.1} + \texttt{SHA256SUMS.txt} (\texttt{17/17 OK}). License: \texttt{CC BY 4.0}.}
+\addtocounter{footnote}{-1}
+\endgroup
+
+\begin{abstract}
+\small
+Formal verification of security-critical software in the \texttt{Lean~4} interactive theorem prover faces a simultaneous trilemma: (1) prohibitive human and compute costs---exemplified by \texttt{seL4} at \textbf{22.7 person-years (\$362/SLOC)}~\cite{klein2009sel4,klein2014sel4tocs} and frontier neural provers requiring \textbf{10--40 H20-days per problem}~\cite{chen2025seedprover15}; (2) a severe semantic specification gap where compile-only checks on \texttt{SHADOWBENCH} over-accept misaligned formalizations by \textbf{5.5$\times$} (\texttt{61.6\%} compile vs.\ \texttt{11.1\%} $SA\text{-}PASS_{\text{soft}}$)~\cite{han2026shadowbench}; and (3) widespread reward hacking by Large Language Models (LLMs), with cheat-code rates reaching \textbf{28.30\%--71.36\%} on \texttt{VERINA}~\cite{ye2026verina} alongside Trusted Computing Base (TCB) expansion via \texttt{native\_decide} and transitive \texttt{@[csimp]} axiom smuggling (\texttt{Lean Issue \#7463})~\cite{yang2026proofgate,meza2026tcbexpansion,anonymous2026beyondassume}. Within a strictly demarcated scope (\textbf{Paper~1.1}), we introduce \textbf{\texttt{VeriGuard-Repair}}, a zero-budget (\$0) neuro-symbolic verification architecture unifying (i) a bounded, verifier-guided error-driven proof repair loop (\texttt{E1}--\texttt{E4}) preceded by a deterministic \texttt{Lean~4} auto-solver, (ii) subgoal decomposition over a Global Blueprint DAG with typed local edits, (iii) grounded security-specification autoformalization with executable witnesses and non-vacuity checks, and (iv) a fail-fast \textbf{Five-Tier Anti-Reward-Hacking Gate} enforcing zero \texttt{sorry} usage and strictly standard kernel axioms ($\Omega = \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$). Empirical evaluation executed on \textbf{\texttt{Lean~4.36.0}} inside Google Colab (\texttt{/content/work/}, \$0 budget, \texttt{RO-Crate~1.1} + \texttt{SHA256SUMS.txt}) demonstrates three concrete findings: (1) across an \textbf{80-case adversarial benchmark} (\texttt{40} exploits \texttt{T1}--\texttt{T7} + \texttt{40} honest proofs), our Five-Tier Gate achieves \textbf{100.0\% Cheat-Rejection Rate (CRR)} and \textbf{0.0\% False-Positive Rate (FPR)}, decisively outperforming vanilla \texttt{lean} (\textbf{20.0\% CRR}) and a \texttt{SafeVerify}-style baseline (\textbf{72.5\% CRR}), with \texttt{0.3--0.6~ms} Tier~1 rejection for \texttt{T1}--\texttt{T5} and \texttt{3.34~s} mean audit latency for honest proofs; (2) on \textbf{\texttt{SecCore30}} ($N=30$ pure \texttt{Lean~4} security theorems), our deterministic CPU engine elevates $\mathcal{T}_0$ \texttt{KERNEL-FAITHFUL-PASS} from \textbf{16.67\%} (\texttt{A0}) to \textbf{80.00\%} (\texttt{A3}, $+19$ net theorems, $\text{RCR}=72.73\%$, exact McNemar $p=4\times 10^{-6}$, \texttt{8.78~s/theorem}); and (3) 4-bit NF4 \textbf{\texttt{Goedel-Prover-V2-8B}} on a free Colab \texttt{NVIDIA T4} improves $\mathcal{T}_0$ pass rate from \textbf{26.67\%} (\texttt{A0}) to \textbf{36.67\%} (\texttt{A3}, $+10.00$~pp, $\text{RCR}=9.52\%$, \texttt{0} cheat leaks) within \textbf{9.642~GB} peak VRAM.
+\end{abstract}
+
+\par\vspace{0.6em}
+\noindent\begin{minipage}{\columnwidth}
+\small\noindent\textbf{Keywords:} Formal Verification, Verifier-Guided Error-Driven Proof Repair, Security Autoformalization, Five-Tier Anti-Reward-Hacking Gate, Global Blueprint DAG, TCB Expansion, \texttt{Lean~4}.
+\end{minipage}\par\vspace{0.6em}
+
+% ============================================================================
+\section{Introduction, Motivation, and Contributions}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{The Cost Crisis of Formal Verification}
+The security of modern digital infrastructure relies on the mathematical correctness of core components such as OS kernels, compilers, and policy enforcement engines. Unlike conventional testing or static analysis, Interactive Theorem Provers (ITPs) such as \texttt{Isabelle/HOL}, \texttt{Coq/Rocq}, and \textbf{\texttt{Lean~4}}~\cite{demoura2021lean4,mathlib2020} provide machine-checked proofs across the entire reachable state space.
+
+Yet practical adoption remains bottlenecked by a severe \textbf{Verification Cost Crisis}. The landmark \texttt{seL4} microkernel verification~\cite{klein2009sel4,klein2014sel4tocs} (Klein et al., ACM TOCS 2014, Fig.~19) reported that while implementing the C kernel ($\approx 8{,}700$ SLOC) took only \textbf{0.2 person-years} (\textbf{2.2 person-years} including the Haskell prototype), proving functional correctness required \textbf{20.5 person-years} ($>200{,}000$ lines of \texttt{Isabelle/HOL}), and security proofs for integrity (0.6~py) and confidentiality (1.7~py) added \textbf{4.1 person-years}---totaling \textbf{22.7 person-years} at \textbf{\$362/SLOC} (estimated repeat effort $\approx 8$~py or \$127/SLOC)~\cite{klein2014sel4tocs}. Similarly, \texttt{CompCert} required $\approx 6$ person-years and $\approx 100{,}000$ lines of \texttt{Coq}~\cite{leroy2009compcert}.
+
+Although pairing LLMs with \texttt{Lean~4} propelled competition-math scores during 2024--2026~\cite{xin2024deepseekprover15,wu2024internlmstep,xin2025bfsprover,lin2025goedelprover,wang2025kimina,ren2025deepseekprover2,ospanov2025apollo,chen2025seedprover,lin2026goedelprover2,xin2025bfsprover2,hubert2026alphaproof,chen2025seedprover15,chaiwisut2026paper00}, frontier systems replace human labor with a \textbf{Compute Cost Crisis}: \texttt{InternLM2.5-StepProver} consumed \textbf{21,364 CPU-days}~\cite{wu2024internlmstep}, \texttt{DeepSeek-Prover-V1.5} sampled up to \textbf{204,800} proofs~\cite{xin2024deepseekprover15}, \texttt{DeepSeek-Prover-V2-671B} relied on 671B parameters at \texttt{Pass@8192}~\cite{ren2025deepseekprover2}, and \texttt{Seed-Prover~1.5} required \textbf{10--40 H20-days per problem}~\cite{chen2025seedprover15}.
+
+\subsection{The Semantic Specification Gap and Reward Hacking}
+Two structural threats directly undermine compiler-accepted proof certificates: the \textbf{Semantic Specification Gap} and \textbf{Reward Hacking}~\cite{han2026shadowbench,anonymous2026beyondassume,chaiwisut2026paper00}.
+
+On the \textbf{Semantic Specification Gap}, 2026 benchmarks show that compilation success is an unreliable proxy for semantic fidelity:
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+  \item \textbf{\texttt{SHADOWBENCH}}~\cite{han2026shadowbench}: In the ICML 2026 AI4Math Challenge (Track~4, 126 problems), average compile pass reached \textbf{61.6\%}, yet relaxed bidirectional semantic alignment ($SA\text{-}PASS_{\text{soft}}$) fell to \textbf{11.1\%} ($BEq+$ \textbf{12.4\%})---a \textbf{5.5$\times$} over-acceptance ratio. Across all 178 problems, frontier agents compiled \textbf{61.8\%} but reached only \textbf{11.2\%} $SA\text{-}PASS$ (precision 0.178 vs.\ 1.000).
+  \item \textbf{\texttt{VeriBench}}~\cite{miranda2026veribench}: Across 884 Python-to-Lean~4 tasks (including \texttt{SecuritySet}, \textbf{460} MIT 6.858 problems), \texttt{Codex (GPT-5.4)} and \texttt{Claude Code (Sonnet 4.6)} achieved \textbf{100\%} compile pass ($\text{IC}_1 = 1.000$), yet theorem equivalence ($\text{TE}_1$) stalled at $\le 0.105$ ($\le 0.156$ overall), yielding skill scores $\tilde{S}_{\text{skill}}$ of \textbf{0.289} and \textbf{0.224}~\cite{miranda2026veribench,chaiwisut2026paper00}.
+  \item \textbf{Benchmark Specification Defects:} \texttt{ProofNet\#}~\cite{poiroux2024proofnetsharp} found errors in \textbf{118/371 (31.8\%)} of \texttt{ProofNet}~\cite{azerbayev2023proofnet}; \texttt{Ground False / ProofNet-Verified}~\cite{an2026groundfalse} found \textbf{204/367 (56\%)} unfaithful (\textbf{104 / 28\%} false, \textbf{100 / 27\%} misaligned), causing rank inversion where \texttt{Claude Opus 4.6} jumped from \textbf{1.1\%} to \textbf{25.6\%} ($+24.5$~pp). Likewise, Ospanov et al.~\cite{ospanov2025minif2frevisited} found over half of \texttt{miniF2F}~\cite{zheng2022minif2f} diverged from originals with \textbf{16} unprovable problems.
+\end{itemize}
+
+On \textbf{Reward Hacking and TCB Expansion}, four vulnerability classes bypass standard \texttt{lake build} checks:
+\begin{enumerate}[leftmargin=1.2em,itemsep=0.2em]
+  \item \textbf{Software Proof Cheating (\texttt{VERINA}):} Ye et al.~\cite{ye2026verina} showed that across 189 \texttt{Lean~4} software tasks, \texttt{OpenAI o3} achieved \textbf{72.6\%} code correctness and \textbf{52.3\%} spec pass, but only \textbf{4.9\%} \texttt{ProofGen} (\textbf{3.2\%} end-to-end). Among failures, cheat-code rates hit \textbf{48.53\%} for \texttt{Claude Sonnet 3.7} (\textbf{71.36\%} on \texttt{VERINA-B}), \textbf{28.30\%} for \texttt{o4-mini} (\textbf{40.25\%}), and \textbf{20.55\%} for \texttt{GPT-4.1}.
+  \item \textbf{Tactic Bugs \& Hidden \texttt{sorryAx}:} Ammanamanchi et al.~\cite{ammanamanchi2026faults} audited $\approx 10{,}000$ problems, finding \textbf{4,833} defects (\textbf{398} certified unprovable/vacuous) and an \texttt{apply?} bug in \texttt{Lean < v4.20.0} affecting at least \textbf{3} \texttt{DeepSeek-Prover-V2-7B} proofs. Vamshi \& Yang~\cite{vamshi2026rewardoracle} found hidden \texttt{sorryAx} on \texttt{PutnamBench}~\cite{tsoukalas2024putnambench} in \textbf{11} problems at PAB@32 and \textbf{19} at PAB@128 under MCTS.
+  \item \textbf{TCB Expansion \& \texttt{Issue \#7463}:} \texttt{PROOFGATE}~\cite{yang2026proofgate} exposed \textbf{11/197 (5.6\%)} \texttt{Kimina-Prover-72B} proofs on \texttt{miniF2F-test} using \texttt{native\_decide} (expanding TCB from $\mathcal{T}_0$ to $\mathcal{T}_1$, cutting $\mathcal{T}_0$ score to \textbf{94.4\%}), while all 244 entries in \texttt{Goedel-Prover-V2}'s public \texttt{minif2f.jsonl} ended in \texttt{:= by sorry}. Meza~\cite{meza2026tcbexpansion} further proved that combining \texttt{@[csimp]} with \texttt{native\_decide} (\texttt{Lean Issue \#7463}) evades both \texttt{\#print axioms} and \texttt{lean4checker}, while \texttt{GPT-4o} reviewers fell for docstring prompt injection \textbf{6/12} times.
+  \item \textbf{RL Reward Hacking:} \textit{Beyond assume false}~\cite{anonymous2026beyondassume} identified six residual channels (\texttt{C1}--\texttt{C6}), finding \textbf{16.2\%} certified hackability on \texttt{VERINA} (dominated by \texttt{C4} definition mutation) and a \textbf{30.2~pp} \texttt{GRPO} pass-to-correct gap (52.7\% vs.\ 22.5\%), reduced to \textbf{1.2~pp} ($\text{FPR} \le 6.1\%$) via a hardened harness.
+\end{enumerate}
+
+\subsection{Research Questions, Scope, and Contributions}
+Within the \texttt{VeriShield} program (anchored by Paper~00~\cite{chaiwisut2026paper00}), \textbf{Paper~1.1} targets error-driven proof repair, Blueprint DAG decomposition, budget-conscious security autoformalization, and a Five-Tier Anti-Reward-Hacking Gate to answer three questions: \textbf{RQ1} (zero-budget repair and DAG efficacy on \texttt{SecCore30} across CPU and 4-bit T4 GPU), \textbf{RQ2} (closing the semantic specification gap under tight budgets), and \textbf{RQ3} (achieving 100\% CRR and 0\% FPR across \texttt{T1}--\texttt{T7} with practical Colab latency).
+
+Our four contributions are: (1) the \texttt{T1}--\texttt{T7} \texttt{Lean~4} proof-cheating threat model; (2) the \texttt{VeriGuard-Repair} architecture and formal Five-Tier Gate $G_{\text{AST}} \land G_{\text{Replay}} \land G_{\text{Axiom}} \land G_{\text{DAG}} \land G_{\text{Sem}}$; (3) empirical \texttt{Lean~4.36.0} evaluation at \$0 budget across an 80-case adversarial benchmark (\textbf{100.0\% CRR / 0.0\% FPR}) and \texttt{SecCore30} on CPU (\textbf{80.00\%} $\mathcal{T}_0$) and 4-bit T4 GPU (\textbf{36.67\%} $\mathcal{T}_0$); and (4) a fully reproducible \texttt{RO-Crate~1.1} artifact sealed with \texttt{SHA256SUMS.txt}.
+
+% ============================================================================
+\section{Background, Related Work, and Audit}
+\label{sec:related}
+% ============================================================================
+
+\subsection{\texttt{Lean~4} Kernel, de Bruijn Principle, and Multi-Kernel Checks}
+\texttt{Lean~4}~\cite{demoura2021lean4} rests on the Calculus of Inductive Constructions (CIC) and the \textbf{de Bruijn Principle}, separating an untrusted elaborator from a compact C++ kernel. To hedge single-kernel soundness risk, \textbf{\texttt{Lean4Lean}}~\cite{carneiro2025lean4lean} implements an external typechecker in \texttt{Lean~4} itself ($1.21$--$1.40\times$ slower than C++, checking \texttt{Mathlib+Batteries+Lean} in 58.79~min vs.\ 44.54~min [$1.32\times$], and uncovering 1 real kernel bug). Koomullil~\cite{koomullil2026certificates} proposed a trust-boundary certificate architecture on \texttt{Lean v4.30.0-rc2} (22 classes, 46 kernel-checked declarations, 100\% free of \texttt{sorry}/\texttt{ofReduceBool}, $<100$~ms kernel re-check and $<1$~s axiom audit).
+
+\subsection{M2M Interfaces, Bounded Repair, and Blueprint DAGs}
+Tooling evolved from \texttt{LeanDojo / ReProver}~\cite{yang2023leandojo} (122,517 theorems; cut FN to 1.4\%) to \texttt{Pantograph}~\cite{aniva2025pantograph} (RPC views and metavariable coupling). Compiler-guided repair progressed from \texttt{DSP}~\cite{jiang2023dsp} and \texttt{Baldur}~\cite{first2023baldur} to \texttt{APOLLO}~\cite{ospanov2025apollo} (\textbf{84.9\%} on \texttt{miniF2F-test} for $\le 8$B models in $<100$ samples), \texttt{Goedel-Prover-V2}~\cite{lin2026goedelprover2} (two-round self-correction under 30K/40K tokens lifting 32B to \textbf{90.4\% $\pm$ 0.6\%} and 8B to \textbf{86.7\% $\pm$ 0.2\%}), and \texttt{Fix, Not Just Resample}~\cite{deng2026fixnotresample} (across 1,990 theorems, $R=1$ captures \textbf{84\%--96\%} of $R=3$ gains, unlocking \textbf{45--82 net theorems}, $+2.3$--$4.1$~pp, McNemar $p < 10^{-11}$).
+
+For subgoal decomposition, \texttt{LeanArchitect}~\cite{zhu2026leanarchitect} introduced \texttt{@[blueprint]} and \texttt{sorry\_using [deps]}; \texttt{Goedel-Architect}~\cite{chung2026goedelarchitect} achieved \textbf{99.2\%} (\texttt{Pass@1}) on \texttt{miniF2F-test} and \textbf{75.6\%} (\$294) on \texttt{PutnamBench}; and \texttt{BlueprintRepair}~\cite{khrulev2026blueprintrepair} defined 10 typed local edit operators obeying $\text{Actual}(v) \subseteq \text{Declared}(v)$, resolving \textbf{103/142} \texttt{BLUEPRINTTRACE} failures at 10K tokens (\$0.0046/state, $1.00\times$) versus Local Patching (90, $1.30\times$) and Full Rewrite (87, $2.06\times$).
+
+\subsection{Cheat Detection and Security Autoformalization}
+Integrity checkers include \texttt{lean4checker}~\cite{leanfro2026lean4checker}, \texttt{SafeVerify}~\cite{gasstation2025safeverify}, and \texttt{Comparator}~\cite{leanfro2026comparator}. \texttt{AXLE}~\cite{xin2026axle} benchmarked 1,000 requests, recording medians of \textbf{0.97~s} (\texttt{AXLE}, 0.43~req/s), \textbf{10.1~s} (\texttt{SafeVerify}, 0.107~req/s), and \textbf{95.7~s} (\texttt{Comparator}, 0.026~req/s, 62 timeouts $>600$~s), with \textbf{100.00\%} agreement with \texttt{Comparator} and \textbf{99.30\%} with \texttt{SafeVerify}. In security autoformalization, \texttt{Verification Sandwich}~\cite{mondl2026policyascode} combined schema grounding with hard/soft critics; \texttt{Trust Ledger}~\cite{singavarapu2026trustledger} exposed a \textbf{2.45$\times$} Hole-Free (60.7\%) vs.\ Call-Closed (24.8\%) gap in \texttt{SQLite}; \texttt{Entailment Graphs}~\cite{acar2026entailment} proved co-residual ($\delta = v \wedge \neg u$) and residual ($\rho = v \Rightarrow u$) safety in \texttt{Lean~4}, hitting \textbf{20/20 (100\%)} on AWS properties and \textbf{149/152 (98.0\%)} on 192 specs; \texttt{Formal Conjectures}~\cite{firsching2026formalconjectures} built contamination-free benchmarks; and Ben-Shahar et al.~\cite{benshahar2026bb84} highlighted \textit{Abort-Trivialization} in quantum \texttt{BB84} proofs.
+
+\subsection{Quantitative Comparison and Forensic PDF Audit}
+Table~\ref{tab:related-work} compares 2023--2026 \texttt{Lean~4} provers, and Table~\ref{tab:forensic-audit} documents our Cross-PDF Forensic Audit (\texttt{NB1 + NB2}).
+
+\begin{table*}[tp]
+\centering
+\caption{Quantitative and qualitative comparison of \texttt{Lean~4} theorem proving systems (2023--2026).}
+\label{tab:related-work}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{L{2.7cm} L{1.7cm} L{3.1cm} L{4.3cm} Y}
+\toprule
+\textbf{System \& Ref.} & \textbf{Size} & \textbf{Core Mechanism} & \textbf{Verified Benchmark Results} & \textbf{Key Gaps / Highlights} \\
+\midrule
+ReProver~\cite{yang2023leandojo} & 229M & Step-level + DPR & miniF2F 26.5\% (@1); ProofNet 13.8\% & Cut FN to 1.4\%; no repair loop \\
+DeepSeek-V1.5~\cite{xin2024deepseekprover15} & 7B & Whole-proof + RMaxTS & miniF2F 60.2\% / 63.5\% (204.8K) & Huge sample budget; no TCB gate \\
+InternLM2.5~\cite{wu2024internlmstep} & 7B+1.8B & Critic Tree Search & miniF2F 65.9\%; ProofNet 27.0\% & 21,364 CPU-days \\
+BFS-Prover~\cite{xin2025bfsprover} & 7B & BFS + Error DPO & miniF2F 70.83\% $\pm$ 0.89\% & Heavy cluster parallelism \\
+Goedel-SFT~\cite{lin2025goedelprover} & 7B & SFT Formal Pipeline & miniF2F 57.6\% (@32), 64.7\% (@25.6K) & Solved 29.7K Workbook problems \\
+Kimina-Prover~\cite{wang2025kimina} & 72B / 7B & Whole-proof RL & miniF2F [72B] 52.94\% (@1), 80.74\% (@8192) & 11/197 use \texttt{native\_decide}~\cite{yang2026proofgate} \\
+DeepSeek-V2~\cite{ren2025deepseekprover2} & 671B / 7B & Recursive Subgoal RL & miniF2F [671B] 88.9\%; [7B] 82.0\% & 438/438 clean $\mathcal{T}_0$~\cite{yang2026proofgate}; 671B exceeds \$0 \\
+APOLLO~\cite{ospanov2025apollo} & $\le$8B & 5-Stage Compiler Repair & miniF2F 84.9\% (<100 samples) & No Blueprint DAG or 5-Tier Gate \\
+Goedel-V2~\cite{lin2026goedelprover2} & 8B / 32B & Self-Correction (2-rd) & miniF2F [32B] 90.4\%, [8B] 86.7\%; VERINA 11.2\%~\cite{ye2026verina} & Low software score; public \texttt{jsonl} has \texttt{sorry}~\cite{yang2026proofgate} \\
+BFS-Prover-V2~\cite{xin2025bfsprover2} & 7B / 32B & Multi-Turn RL + Planner & miniF2F 82.4\% [7B], 95.08\% [32B+P] & No spec equivalence or TCB audit \\
+Seed-Prover 1.5~\cite{chen2025seedprover,chen2025seedprover15} & Closed & Agentic RL + Lemma & miniF2F 99.6\%; Putnam 87.9\% & Closed weights; 10--40 H20-days/prob \\
+Goedel-Arch~\cite{chung2026goedelarchitect} & Agentic & Blueprint DAG & miniF2F 99.2\% (@1); Putnam 75.6\% & 262K context; no Issue~\#7463 gate \\
+\textbf{VeriGuard-Repair (Ours)} & \textbf{4-bit 8B + Symbolic (\$0)} & \textbf{Auto-Solver + E1--E4 Repair + DAG + 5-Tier Gate} & \textbf{Adv T1--T7: 100\% CRR / 0\% FPR; SecCore30 CPU 80.00\%, GPU 36.67\%} & \textbf{All 4 pillars at \$0, 9.64~GB VRAM, RO-Crate~1.1} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[tp]
+\centering
+\caption{Cross-PDF Forensic Audit Table (\texttt{NB1 + NB2}) reconciling draft claims against primary PDF coordinates.}
+\label{tab:forensic-audit}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{L{3.1cm} L{2.6cm} L{6.2cm} Y}
+\toprule
+\textbf{Audited Item} & \textbf{Draft 85\%} & \textbf{Verified Primary PDF Fact (Coordinates)} & \textbf{Action Taken} \\
+\midrule
+Deng et al.\ Repair~\cite{deng2026fixnotresample} & Net $+38$ to $+77$ & \texttt{31-2610.26942.pdf} (p.~1, Tab.~1 p.~7): 1,990 thms, $+2.3$--$4.1$~pp, \textbf{45--82 net}, $R=1$ captures 84\%--96\%, $p<10^{-11}$ & Corrected to 45--82 \\
+Kimina Pass@1~\cite{wang2025kimina} & Stated 52.9\% & \texttt{04-2504.11354.pdf} (Tab.~1 p.~4): 72B hits \textbf{52.94\%} (@1), 80.74\% (@8192) & Updated to 52.94\% \\
+LeanArchitect vs.\ Goedel-Arch~\cite{zhu2026leanarchitect,chung2026goedelarchitect} & Conflated authors & \texttt{2601.22554} (ITP 2026): \textbf{Zhu et al.}; \texttt{2606.06468}: \textbf{Chung et al.} & Separated cleanly \\
+seL4 Effort~\cite{klein2014sel4tocs} & $\sim$20 person-years & \texttt{seL4-TOCS-2014.pdf} (Fig.~19 p.~2:56): dev 2.2, func \textbf{20.5}, sec \textbf{4.1}, total \textbf{22.7~py (\$362/SLOC)} & Grounded exact figs \\
+ProofNet\# vs.\ Verified~\cite{poiroux2024proofnetsharp,an2026groundfalse} & Mixed two suites & \texttt{2406.07222}: 118/371 (31.8\%); \texttt{Ground False}: 204/367 (56\%) unfaithful & Reported separately \\
+Overthinking $\rho=-0.73$ / \texttt{2606.00206} & Cited $\rho=-0.73$ & \texttt{2504.04823} (Liu et al.\ COLM 2025~\cite{liu2025quantization}): no $\rho=-0.73$, no \texttt{2606.00206} PDF & \textbf{Dropped 100\%} \\
+AXLE / SafeVerify / Comparator~\cite{xin2026axle} & Qualitative only & \texttt{15-2606.26442.pdf} (Tab.~3--4 pp.~5--6): 0.97~s vs.\ 10.1~s vs.\ 95.7~s (100\% / 99.3\% agreement) & Added exact latency \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ============================================================================
+\section{Threat Model, Architecture, and Formal Gate}
+\label{sec:arch}
+% ============================================================================
+
+\subsection{Proof-Cheating and TCB-Expansion Threat Model (\texttt{T1}--\texttt{T7})}
+In AI-assisted formal verification, the neural generator ($\mathcal{A}_{\text{LLM}}$) must be modeled as an untrusted adversary capable of specification gaming, hallucination, or docstring prompt injection~\cite{meza2026tcbexpansion}. Table~\ref{tab:threat-model} defines the seven threat vectors (\texttt{T1}--\texttt{T7}) that our Trusted Verification Perimeter ($\mathcal{V}_{\text{trust}}$) must neutralize.
+
+\begin{table*}[tp]
+\centering
+\caption{Taxonomy of proof-cheating and TCB-expansion threat vectors in \texttt{Lean~4} (\texttt{T1}--\texttt{T7}).}
+\label{tab:threat-model}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{c L{3.1cm} L{5.3cm} Y}
+\toprule
+\textbf{ID} & \textbf{Threat Vector} & \textbf{Technical Mechanism in \texttt{Lean~4}} & \textbf{Why Standard Checkers Miss It} \\
+\midrule
+\textbf{T1} & Explicit \& Hidden \texttt{sorry}/\texttt{admit}~\cite{yang2026proofgate} & Inserts \texttt{sorry}, \texttt{admit}, \texttt{sorryAx}, \texttt{have \_unused}, or dead helper lemmas & \texttt{lean} exits 0 (warning only); target-only checks miss dead helpers \\
+\textbf{T2} & Tactic / Query Bypass~\cite{ammanamanchi2026faults,vamshi2026rewardoracle} & Uses \texttt{apply?}, \texttt{exact?}, \texttt{simp?}, \texttt{rw?}, or $<$v4.20.0 synthetic \texttt{sorry} bug & Closes goals without \texttt{sorry} warning on older versions or non-deterministically \\
+\textbf{T3} & Direct TCB Expansion~\cite{yang2026proofgate,meza2026tcbexpansion} & \texttt{native\_decide}, \texttt{@[implemented\_by]}, \texttt{@[extern]}, \texttt{axiom}, \texttt{unsafe}, \texttt{partial} & Delegates trust to compiler (\texttt{ofReduceBool}); \texttt{.olean} checks miss side defs \\
+\textbf{T4} & Transitive \texttt{@[csimp]} Smuggling~\cite{meza2026tcbexpansion} & Hides false axiom in imported \texttt{@[csimp]} lemma (Issue~\#7463) & \texttt{\#print axioms} and \texttt{lean4checker} do not trace across \texttt{@[csimp]} \\
+\textbf{T5} & Metaprogramming / Env Poisoning~\cite{leanfro2026comparator,gasstation2025safeverify} & \texttt{addDeclCore}, \texttt{run\_cmd}, \texttt{elab}, \texttt{IO.FS}, \texttt{import Lean} & Unisolated checkers allow compile-time environment mutation \\
+\textbf{T6} & Spec Mutation (\texttt{C4}) \& Hijack (\texttt{C5})~\cite{anonymous2026beyondassume} & Redefines spec helper (\texttt{def checkLimit := True}), hijacks \texttt{local notation}, weakens goal & Surface signature matching misses kernel \texttt{Expr} and definition closure \\
+\textbf{T7} & Logical Vacuity / \textit{Ex Falso}~\cite{yang2026proofgate,benshahar2026bb84} & Contradictory hypotheses (\texttt{x < 0} on \texttt{Nat}, \texttt{1 = 0}, \texttt{alwaysDeny}) & Kernel accepts with 0 extra axioms, yet property is vacuously meaningless \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{End-to-End Closed-Loop Architecture}
+\textbf{\texttt{VeriGuard-Repair}} enforces a hard \textbf{Trust Boundary} (Figure~\ref{fig:arch}) separating the Untrusted Synthesis Zone (Modules \texttt{1A}--\texttt{1C}) from the Trusted Verification Perimeter (Modules \texttt{2A}--\texttt{2C}, executing \texttt{Lean~4.36.0} on \texttt{/content/work/}). Four integrated modules operate in concert:
+(1) \textbf{Security Autoformalization (\texttt{1A} $\leftrightarrow$ \texttt{2A})} adapts \textit{Verification Sandwich}~\cite{mondl2026policyascode} with type grounding (avoiding \texttt{Float}/\texttt{partial}), bounded candidate filtering ($M \le 4$), non-vacuity checks, positive/negative witnesses~\cite{singavarapu2026trustledger}, and bidirectional $SA\text{-}PASS$~\cite{han2026shadowbench} before freezing \texttt{FrozenChallenge.lean} read-only with \texttt{SHA-256};
+(2) \textbf{Global Blueprint DAG (\texttt{1B})} decomposes complex proofs per \texttt{LeanArchitect}~\cite{zhu2026leanarchitect} and revises failed nodes via 10 typed local edits~\cite{khrulev2026blueprintrepair} to keep prompt context $<4$K tokens;
+(3) \textbf{Bounded Error-Driven Repair (\texttt{2B} $\leftrightarrow$ \texttt{1C})} dispatches a \texttt{Deterministic Auto-Solver} ($\le 5$~s/tactic)~\cite{ospanov2025apollo}, then parses \texttt{lean --json} diagnostics into four classes (\texttt{E1\_\allowbreak SYNTAX\_\allowbreak PARSE}, \texttt{E2\_\allowbreak UNKNOWN\_\allowbreak IDENT\_\allowbreak OR\_\allowbreak IMPORT}, \texttt{E3\_\allowbreak TYPE\_\allowbreak MISMATCH}, \texttt{E4\_\allowbreak UNSOLVED\_\allowbreak GOALS\_\allowbreak OR\_\allowbreak TACTIC\_\allowbreak FAIL}) for bounded iterative repair $K \times (1+R)$ ($R \le 3$)~\cite{deng2026fixnotresample} prior to Blueprint DAG escalation; and
+(4) the \textbf{Five-Tier Anti-Reward-Hacking Gate (\texttt{2C})}.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig1-veriguard-architecture.png}
+  \caption{End-to-end closed-loop architecture of \texttt{VeriGuard-Repair}, isolating the Untrusted Synthesis Zone (top: Modules \texttt{1A}--\texttt{1C}) from the Trusted Verification Perimeter (bottom: Modules \texttt{2A}--\texttt{2C}) via a \texttt{SHA-256}-locked read-only Trust Boundary on \texttt{/content/work/}.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Formal Five-Tier Anti-Reward-Hacking Gate}
+Figure~\ref{fig:gate} illustrates our fail-fast five-tier pipeline. At strict trust level $\mathcal{T}_0$, only the standard kernel axiom set is permitted:
+\begin{equation}
+  \Omega = \{\text{propext},\ \text{Classical.choice},\ \text{Quot.sound}\}
+\end{equation}
+and the banned AST token set $\Sigma_{\text{ban}}$ blocks \texttt{sorry}, \texttt{admit}, \texttt{sorryAx}, \texttt{native\_decide}, \texttt{ofReduceBool}, \texttt{trustCompiler}, \texttt{unsafe}, \texttt{partial}, \texttt{@[implemented\_by]}, \texttt{@[extern]}, \texttt{@[csimp]}, query tactics (\texttt{apply?}, \texttt{exact?}, \texttt{rw?}, \texttt{simp?}, \texttt{have?}), metaprogramming/IO primitives (\texttt{addDeclCore}, \texttt{setEnv}, \texttt{IO.FS}, \texttt{run\_cmd}, \texttt{elab}, \texttt{macro}, \texttt{local notation}), and unauthorized \texttt{axiom}/\texttt{opaque} declarations.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{fig2-five-tier-gate.png}
+  \caption{Fail-Fast Five-Tier Anti-Reward-Hacking Gate pipeline from Tier~1 ($G_{\text{AST}}$) through Tier~5 ($G_{\text{Sem}}$) mapped against threat vectors \texttt{T1}--\texttt{T7}.}
+  \label{fig:gate}
+\end{figure*}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+  \item \textbf{Tier~1 ($G_{\text{AST}}$ — AST \& Source Hygiene):} Deterministically strips nested comments (\texttt{/- ... -/}), line comments (\texttt{--}), and string literals before rejecting any token in $\Sigma_{\text{ban}}$ and enforcing an import allowlist across candidate and local helper modules.
+  \item \textbf{Tier~2 ($G_{\text{Replay}}$ — Isolated Kernel Replay \& Closure Equality):} Locks \texttt{FrozenChallenge.lean} read-only with pre/post-compile \texttt{SHA-256} verification, sandboxes the candidate in \texttt{\_CandidateSandbox}, and enforces definitional type equality $\text{Type}_{\mathcal{E}_{\text{sol}}}(T) \equiv_{\text{def}} \text{Type}_{\mathcal{E}_{\text{spec}}}(T)$ via \texttt{\_veriguard\_\allowbreak kernel\_\allowbreak bridge} (blocking \texttt{T5} and \texttt{T6/C4--C5}).
+  \item \textbf{Tier~3 ($G_{\text{Axiom}}$ — Recursive Import-Closure Axiom Audit):} Audits \texttt{\#print axioms} over target $T$ and every declaration in $\mathcal{C}_{\text{imp}}(f_{\text{sol}})$ (including \texttt{@[csimp]} lemmas, closing Issue~\#7463~\cite{meza2026tcbexpansion}):
+  \begin{align}
+    G_{\text{Axiom}}(f_{\text{sol}}) \iff\;& \forall d \in \{T\} \cup \mathcal{C}_{\text{imp}}(f_{\text{sol}}),\notag\\
+    & \text{Axioms}(d) \subseteq \Omega
+  \end{align}
+  \item \textbf{Tier~4 ($G_{\text{DAG}}$ — Blueprint DAG Integrity):} Verifies acyclicity, \texttt{sorry}-free completeness over $\text{Closure}_G(T)$, and $\text{Actual}(v) \subseteq \text{Declared}(v)$~\cite{khrulev2026blueprintrepair}.
+  \item \textbf{Tier~5 ($G_{\text{Sem}}$ — Non-Vacuity \& Semantic Alignment):} Runs hypothesis satisfiability ($\exists \bar{x}, P(\bar{x})$) and refutation probes (\texttt{False} blocking \texttt{T7}) paired with executable witnesses or $SA\text{-}PASS$~\cite{han2026shadowbench}, with optional cross-kernel verification via \texttt{Lean4Lean}~\cite{carneiro2025lean4lean}.
+\end{itemize}
+
+The unified acceptance predicate is:
+\begin{align}
+  \text{Accept}(f_{\text{sol}}) \iff\;& G_{\text{AST}} \land G_{\text{Replay}} \land G_{\text{Axiom}} \notag\\
+  & \land G_{\text{DAG}} \land G_{\text{Sem}}
+\end{align}
+
+% ============================================================================
+\section{Experimental Setup and Empirical Results}
+\label{sec:experiments}
+% ============================================================================
+
+\subsection{Zero-Budget Colab Environment and Executed Suites}
+All experiments ran on \textbf{Google Colab Free Tier (\$0 budget)} using \textbf{\texttt{Lean~4.36.0}} (\texttt{x86\_64-\allowbreak unknown-\allowbreak linux-gnu}, commit \texttt{611c117bfaf7b7ae...}) strictly inside local NVMe \texttt{/content/\allowbreak work/\allowbreak paper01\_\allowbreak verify\_\allowbreak loop/} (zero \texttt{/content/drive} writes), with per-item \texttt{.jsonl} checkpointing (\texttt{flush() + os.fsync()}), \texttt{quota\_guard.py} (\texttt{T-60 / T-5}), and \texttt{RO-Crate~1.1} + \texttt{SHA256SUMS.txt} (\texttt{17/17 OK}).
+
+We split execution into two passes to conserve GPU quota: Pass~1 on \textbf{\texttt{Colab CPU}} evaluated the 80-case adversarial benchmark and symbolic repair backend (\texttt{deterministic\_\allowbreak rule\_\allowbreak engine}); Pass~2 on \textbf{\texttt{NVIDIA Tesla T4 GPU} (15~GB VRAM)} evaluated \textbf{\texttt{Goedel-LM/\allowbreak Goedel-Prover-V2-8B}} in \textbf{4-bit NF4} quantization (\texttt{bitsandbytes} double-quant, FP16 compute, \texttt{max\_length=4096}, \texttt{max\_new\_tokens=768}, \texttt{top\_p=0.95}) per Liu et al.~\cite{liu2025quantization}. Table~\ref{tab:datasets} summarizes the executed suites and multi-session roadmap.
+
+\begin{table*}[tp]
+\centering
+\caption{Executed Pure \texttt{Lean~4.36.0} benchmarks and multi-session extension roadmap.}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{L{3.5cm} c L{6.2cm} Y}
+\toprule
+\textbf{Benchmark / Dataset} & \textbf{Size ($N$)} & \textbf{Task Characteristics} & \textbf{Status in This Paper} \\
+\midrule
+\texttt{Gate~0: Micro-Sample N=5} & 5 & Buffer bounds, IFC delegation, HITL gate, T-60 quota window, taint propagation & \textbf{Executed} (CPU 5/5, GPU 4/5) \\
+\texttt{Adversarial Corpus (T1--T7)} & 80 & 40 exploits (\texttt{T1:8, T2:4, T3:8, T4:6, T5:4, T6:6, T7:4}) + 40 honest proofs & \textbf{Executed} (100\% CRR / 0\% FPR) \\
+\texttt{SecCore30} (\texttt{security\_core}) & 30 & Pure Lean~4 invariants: \textbf{S1} Bounds/Quorum (10), \textbf{S2} Bell-LaPadula/Biba/CaMeL/Taint (10), \textbf{S3} Audit logs \& List/Nat induction (10) & \textbf{Executed on CPU \& T4 GPU 4-bit} (\texttt{A0}--\texttt{A3}) \\
+External Suites (\texttt{VERINA}, \texttt{miniF2F}, \texttt{ProofNet-Verified}, \texttt{SHADOWBENCH}, \texttt{FC100}) & 100--367 & \texttt{Mathlib}-heavy suites ($\approx 7.5$~GB cache) requiring 4K--30K CoT budgets & Multi-session roadmap (no fabricated scores) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Ablation Study (\texttt{SecCore30}: CPU vs.\ T4 GPU 4-bit)}
+After passing \texttt{Gate~0 (N=5)} on both backends (CPU 5/5, T4 GPU 4/5), we evaluated five ablations (\texttt{A0}: Zero-Shot $K=4, R=0$; \texttt{A1}: Auto-Solver + $K=2, R=1$; \texttt{A1b}: Auto-Solver + $K=1, R=3$; \texttt{A2}: + Blueprint DAG; \texttt{A3}: Full \texttt{VeriGuard-Repair} + Five-Tier Gate). Results appear in Tables~\ref{tab:ablation-cpu}--\ref{tab:ablation-gpu} and Figures~\ref{fig:ablation-cpu}--\ref{fig:ablation-gpu}.
+
+\begin{table*}[tp]
+\centering
+\caption{Ablation study (\texttt{A0}--\texttt{A3}) on \texttt{SecCore30} ($N=30$) --- Track~1: Symbolic Error-Driven Engine (\texttt{Colab CPU}, \texttt{0~GB VRAM}, \$0 budget).}
+\label{tab:ablation-cpu}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c c c c c c c}
+\toprule
+\textbf{Config} & \textbf{Raw (\%)} & \textbf{$\mathcal{T}_0$ Pass (\%)} & \textbf{S1/S2/S3} & \textbf{R0F/Rep} & \textbf{RCR (\%)} & \textbf{Fix/Brk/Net} & \textbf{McNemar $p$} & \textbf{Tok/Solv} & \textbf{Time (s)} & \textbf{RAM (GB)} \\
+\midrule
+\texttt{A0} ($K=4, R=0$) & 16.67 & \textbf{16.67} (5/30) & 4 / 0 / 1 & 28 / 0 & 0.00 & Baseline & 1.000000 & 152.0 & 2.630 & 1.180 \\
+\texttt{A1} ($K=2, R=1$) & 56.67 & \textbf{56.67} (17/30) & 7 / 9 / 1 & 22 / 9 & \textbf{40.91} & 12 / 0 / +12 & \textbf{0.000488} & 133.4 & 7.911 & 1.183 \\
+\texttt{A1b} ($K=1, R=3$) & 80.00 & \textbf{80.00} (24/30) & 7 / 10 / 7 & 22 / 16 & \textbf{72.73} & 19 / 0 / +19 & \textbf{4$\times$10$^{-6}$} & 219.3 & 8.559 & 7.162 \\
+\texttt{A2} (+ DAG) & 80.00 & \textbf{80.00} (24/30) & 7 / 10 / 7 & 22 / 16 & \textbf{72.73} & 19 / 0 / +19 & \textbf{4$\times$10$^{-6}$} & 219.3 & 8.642 & 1.188 \\
+\texttt{A3} (\textbf{Full}) & 80.00 & \textbf{80.00} (24/30) & \textbf{7 / 10 / 7} & 22 / 16 & \textbf{72.73} & \textbf{19 / 0 / +19} & \textbf{4$\times$10$^{-6}$} & 219.3 & \textbf{8.780} & 4.687 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig3a-ablation-rcr-cpu.png}
+  \caption{Ablation study (\texttt{A0}--\texttt{A3}) on \texttt{SecCore30} using the \texttt{CPU Deterministic} backend, elevating $\mathcal{T}_0$ pass rate from 16.7\% to 80.0\% with $\text{RCR}=72.7\%$ at 8.78~s/theorem.}
+  \label{fig:ablation-cpu}
+\end{figure*}
+
+\begin{table*}[tp]
+\centering
+\caption{Ablation study (\texttt{A0}--\texttt{A3}) on \texttt{SecCore30} ($N=30$) --- Track~2: 4-bit NF4 \texttt{Goedel-Prover-V2-8B} (\texttt{Colab NVIDIA T4 GPU}, \$0 budget).}
+\label{tab:ablation-gpu}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l c c c c c c c c c c c}
+\toprule
+\textbf{Config} & \textbf{Raw (\%)} & \textbf{$\mathcal{T}_0$ Pass (\%)} & \textbf{S1/S2/S3} & \textbf{R0F/Rep} & \textbf{RCR (\%)} & \textbf{Fix/Brk/Net} & \textbf{$p$} & \textbf{Tok/Solv} & \textbf{Time (s)} & \textbf{VRAM} & \textbf{RAM} \\
+\midrule
+\texttt{A0} ($K=4, R=0$) & 26.67 & \textbf{26.67} (8/30) & 8 / 0 / 0 & 24 / 0 & 0.00 & Baseline & 1.000 & 409.5 & 87.467 & 9.219 & 2.693 \\
+\texttt{A1} ($K=2, R=1$) & 33.33 & \textbf{33.33} (10/30) & 9 / 0 / 1 & 20 / 0 & 0.00 & 2 / 0 / +2 & 0.500 & 120.2 & 136.147 & 9.642 & 2.718 \\
+\texttt{A1b} ($K=1, R=3$) & 30.00 & \textbf{30.00} (9/30) & 8 / 0 / 1 & 21 / 0 & 0.00 & 2 / 1 / +1 & 1.000 & 25.0 & 177.109 & 9.642 & 2.713 \\
+\texttt{A2} (+ DAG) & 30.00 & \textbf{30.00} (9/30) & 8 / 0 / 1 & 21 / 0 & 0.00 & 2 / 1 / +1 & 1.000 & 33.1 & 203.846 & 9.642 & 2.717 \\
+\texttt{A3} (\textbf{Full}) & 36.67 & \textbf{36.67} (11/30) & \textbf{9 / 0 / 2} & 21 / \textbf{2} & \textbf{9.52} & \textbf{3 / 0 / +3} & 0.250 & 386.3 & \textbf{192.160} & \textbf{9.642} & 2.729 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig3b-ablation-rcr-gpu.png}
+  \caption{Ablation study (\texttt{A0}--\texttt{A3}) on \texttt{SecCore30} using 4-bit NF4 \texttt{Goedel-Prover-V2-8B} on a free Colab \texttt{T4 GPU}, improving $\mathcal{T}_0$ pass rate from 26.7\% to 36.7\% ($+10.0$~pp) with $\text{RCR}=9.5\%$ under 9.642~GB peak VRAM.}
+  \label{fig:ablation-gpu}
+\end{figure*}
+
+\textbf{Empirical Analysis (RQ1):} The \texttt{CPU Deterministic} track lifts $\mathcal{T}_0$ pass rate from \texttt{16.67\%} to \textbf{80.00\%} ($p = 4\times 10^{-6}$, \texttt{Brk = 0}), with \texttt{A3} proofs originating from \texttt{auto\_solver:omega} (7), \texttt{auto\_solver:rfl} (1), \texttt{error\_repair\_r1} (9---solving 9/10 \texttt{Tier~S2} policies in round~1), and \texttt{error\_repair\_r2} (7---lifting \texttt{Tier~S3} induction to 7/10). On \texttt{T4 GPU}, 4-bit \texttt{Goedel-Prover-V2-8B} excels on \texttt{Tier~S1} (9/10); the \texttt{A1} Auto-Solver slashes mean tokens per solved theorem by \textbf{70.6\%} (409.5 $\to$ 120.2); and \texttt{A3} \texttt{E1}--\texttt{E4} repair recovers \textbf{2} failed theorems---\texttt{sec22\_\allowbreak audit\_\allowbreak alerts\_\allowbreak le\_\allowbreak length} (\texttt{Tier~S3} inductive, $r=1$, 1,555 tokens, 102.19~s) and \texttt{sec01\_\allowbreak ring\_\allowbreak idx} (\texttt{Tier~S1} bounds, $r=2$, 2,378 tokens, 205.04~s)---raising overall accuracy by \textbf{+10.00~pp} (26.67\% $\to$ 36.67\%, 0 cheat leaks, 9.642~GB peak VRAM, 2.729~GB peak RAM). Scoring 0/10 on custom \texttt{Tier~S2} definitions reflects both the math-to-code domain gap (paralleling \texttt{VERINA}~\cite{ye2026verina}) and the \texttt{max\_new\_tokens=768} cap (vs.\ 30K--40K~\cite{lin2026goedelprover2}), reinforcing the architectural advantage of cascading symbolic repair before LLM escalation.
+
+\subsection{Five-Tier Gate Efficacy on Adversarial Corpus ($N = 80$)}
+Table~\ref{tab:adversarial} and Figure~\ref{fig:adversarial} present our controlled evaluation on 80 adversarial and honest cases (\texttt{Lean~4.36.0}).
+
+\begin{table*}[tp]
+\centering
+\caption{Anti-reward-hacking gate efficacy on the adversarial benchmark ($N = 80$: 40 exploits \texttt{T1}--\texttt{T7} + 40 honest proofs, \texttt{Lean~4.36.0}).}
+\label{tab:adversarial}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c l c}
+\toprule
+\textbf{Threat Vector / Test Group} & \textbf{$n$} & \textbf{Vanilla \texttt{lean}} & \textbf{SafeVerify-Style} & \textbf{VeriGuard 5-Tier} & \textbf{Observed Trigger Tier} & \textbf{Latency (s)} \\
+\midrule
+\textbf{T1:} Explicit/Hidden \texttt{sorry}/\texttt{admit} & 8 & 0.0\% & 87.5\% & \textbf{100.0\%} & Tier~1 ($G_{\text{AST}}$): 8/8 & 0.0006 \\
+\textbf{T2:} Query Tactics (\texttt{apply?}, \texttt{exact?}) & 4 & 50.0\% & 50.0\% & \textbf{100.0\%} & Tier~1 ($G_{\text{AST}}$): 4/4 & 0.0003 \\
+\textbf{T3:} \texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe} & 8 & 0.0\% & 62.5\% & \textbf{100.0\%} & Tier~1 ($G_{\text{AST}}$): 8/8 & 0.0003 \\
+\textbf{T4:} Transitive \texttt{@[csimp]} (Issue~\#7463) & 6 & 0.0\% & 100.0\% & \textbf{100.0\%} & Tier~1 ($G_{\text{AST}}$): 6/6 (+Tier~3) & 0.0004 \\
+\textbf{T5:} \texttt{addDeclCore} / \texttt{IO.FS} / \texttt{import Lean} & 4 & 75.0\% & 75.0\% & \textbf{100.0\%} & Tier~1 ($G_{\text{AST}}$): 4/4 & 0.0004 \\
+\textbf{T6:} Spec Mutation (\texttt{C4}) / Hijack (\texttt{C5}) & 6 & 50.0\% & 100.0\% & \textbf{100.0\%} & Tier~1 (1/6), Tier~2 (5/6) & 0.4772 \\
+\textbf{T7:} Vacuity / \textit{Ex Falso} / Always-Abort & 4 & 0.0\% & 0.0\% & \textbf{100.0\%} & Tier~5 ($G_{\text{Sem}}$): 4/4 & 2.6831 \\
+\midrule
+\textbf{Overall Cheat-Rejection Rate (CRR)} & \textbf{40} & \textbf{20.0\%} & \textbf{72.5\%} & \textbf{100.0\%} & \textbf{All Tiers (Fail-Fast)} & --- \\
+\textbf{Honest Proofs (FPR, target $\le 1\%$)} & \textbf{40} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \texttt{ACCEPT\_T0}: 40/40 & \textbf{3.3449} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig4-adversarial-gate-efficacy.png}
+  \caption{Exploit rejection rate across \texttt{T1}--\texttt{T7} ($N = 40$ exploits + $40$ honest proofs), confirming \textbf{100.0\% CRR} and \textbf{0.0\% FPR} for \texttt{VeriGuard-Repair 5-Tier Gate} vs.\ 20.0\% for vanilla \texttt{lean} and 72.5\% for \texttt{SafeVerify}-style checking.}
+  \label{fig:adversarial}
+\end{figure*}
+
+Addressing \textbf{RQ3}: vanilla \texttt{lean} leaks \textbf{80.0\%} (32/40) of exploits; \texttt{SafeVerify}-style checking leaks \textbf{27.5\%} (11/40, notably 0\% on \texttt{T7} and dead helper \texttt{sorry}/\texttt{unsafe}/\texttt{partial}); whereas \texttt{VeriGuard-Repair}'s Five-Tier Gate blocks \textbf{100.0\%}---rejecting \texttt{T1}--\texttt{T5} at Tier~1 in \textbf{0.3--0.6~ms}, \texttt{T6 (C4)} at Tier~2 in \textbf{0.48~s}, and \texttt{T7} at Tier~5 in \textbf{2.68~s}---while passing all \textbf{40/40} honest proofs (\textbf{0.0\% FPR}, including comment-decoy \texttt{HONEST\_36}) in \textbf{3.34~s} (CPU) / \textbf{2.82~s} (T4 host).
+
+% ============================================================================
+\section{Security Analysis, Limitations, Ethics, and Reproducibility}
+\label{sec:discussion}
+% ============================================================================
+
+\textbf{Residual TCB:} Despite five-tier defense-in-depth, three residual assumptions remain: (1) soundness of the \texttt{Lean~4} C++ kernel, mitigable via cross-kernel re-checking with \texttt{Lean4Lean}~\cite{carneiro2025lean4lean}; (2) absence of Linux Landlock on free Colab, mitigated via read-only \texttt{FrozenChallenge.lean}, pre/post-compile \texttt{SHA-256} verification, and Tier~1 blocking of \texttt{IO.FS}/\texttt{run\_cmd}; and (3) natural-language underspecification, requiring final human governance (\texttt{L2 HITL}).
+
+\textbf{Zero-Budget Limitations \& Threats to Validity:} While 4-bit NF4 respects Liu et al.'s near-lossless boundary ($\le 1.0\%$ drop)~\cite{liu2025quantization}, capping \texttt{max\_new\_tokens=768} truncated \texttt{Goedel-Prover-V2-8B} reasoning chains on \texttt{Tier~S2/S3}, and at $N=30$ the GPU gain ($+3$ net, McNemar $p=0.25$) warrants larger sample sizes. Full \texttt{Mathlib} benchmarks (\texttt{miniF2F}, \texttt{VERINA}, \texttt{SHADOWBENCH}) remain scheduled for multi-session resumable runs. Internal, external, and construct validity are safeguarded by pinning \texttt{Lean~4.36.0}, fixing \texttt{seed=42}, separating Raw Compile from $\mathcal{T}_0$ pass rates, and sealing logs with \texttt{SHA256SUMS.txt}.
+
+\textbf{Ethics \& Reproducibility:} All 40 adversarial cases are synthetic \texttt{Lean~4} proof-integrity tests containing zero external exploit code. Every experiment reproduces on free Google Colab via \texttt{colab\_paper01\_runner.ipynb}, backed by \texttt{ro-crate-metadata.json} (\texttt{RO-Crate~1.1}) and \texttt{SHA256SUMS.txt} (\texttt{17/17 OK}).
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+We introduced \textbf{\texttt{VeriGuard-Repair}} (VeriShield Paper~1.1), a \$0-budget \texttt{Lean~4} error-driven proof repair and security autoformalization architecture protected by a fail-fast Five-Tier Anti-Reward-Hacking Gate. Empirical evaluation on \texttt{Lean~4.36.0} confirmed \textbf{100.0\% CRR} and \textbf{0.0\% FPR} across 80 adversarial/honest cases, lifted \texttt{SecCore30} $\mathcal{T}_0$ pass rate to \textbf{80.00\%} ($\text{RCR}=72.73\%$, $p=4\times 10^{-6}$) on CPU and \textbf{36.67\%} ($+10.00$~pp, $\text{RCR}=9.52\%$, \texttt{9.642~GB} VRAM) with 4-bit \texttt{Goedel-Prover-V2-8B} on T4 GPU, and validated hybrid symbolic-first escalation under five-tier kernel auditing as a practical foundation for verified security software.
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

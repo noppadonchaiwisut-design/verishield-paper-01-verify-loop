@@ -1,0 +1,10 @@
+{
+  "gate0_passed": true,
+  "timestamp_utc": "2026-11-27T08:43:48.219373+00:00",
+  "work_dir": "/content/work/paper01_verify_loop",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "backend": "deterministic_rule_engine",
+  "n_tested": 5,
+  "n_faithful_t0_passed": 5,
+  "checkpoint_jsonl": "/content/work/paper01_verify_loop/checkpoints/gate0_micro5.jsonl"
+}

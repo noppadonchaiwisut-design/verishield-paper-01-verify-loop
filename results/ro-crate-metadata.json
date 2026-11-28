@@ -1,0 +1,206 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "VeriShield Paper 1.1 — VeriGuard-Repair Lean 4 Empirical Artifacts",
+      "description": "Reproducible $0 Google Colab (/content/work/) empirical checkpoints, ablation metrics, and 5-Tier Anti-Reward-Hacking Gate audit logs.",
+      "datePublished": "2026-11-27",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "author": {
+        "@id": "https://orcid.org/0009-0005-2881-8458"
+      },
+      "softwareVersion": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "hasPart": [
+        {
+          "@id": "checkpoints/adversarial_t1_t7.jsonl"
+        },
+        {
+          "@id": "checkpoints/full_security_core_deterministic.jsonl"
+        },
+        {
+          "@id": "checkpoints/gate0_micro5.jsonl"
+        },
+        {
+          "@id": "checkpoints/gate0_n5_receipt.json"
+        },
+        {
+          "@id": "results/summary_metrics.json"
+        },
+        {
+          "@id": "figures/fig1-veriguard-architecture.pdf"
+        },
+        {
+          "@id": "figures/fig1-veriguard-architecture.png"
+        },
+        {
+          "@id": "figures/fig1-veriguard-architecture.svg"
+        },
+        {
+          "@id": "figures/fig2-five-tier-gate.pdf"
+        },
+        {
+          "@id": "figures/fig2-five-tier-gate.png"
+        },
+        {
+          "@id": "figures/fig2-five-tier-gate.svg"
+        },
+        {
+          "@id": "figures/fig3-ablation-rcr.pdf"
+        },
+        {
+          "@id": "figures/fig3-ablation-rcr.png"
+        },
+        {
+          "@id": "figures/fig3-ablation-rcr.svg"
+        },
+        {
+          "@id": "figures/fig4-adversarial-gate-efficacy.pdf"
+        },
+        {
+          "@id": "figures/fig4-adversarial-gate-efficacy.png"
+        },
+        {
+          "@id": "figures/fig4-adversarial-gate-efficacy.svg"
+        }
+      ]
+    },
+    {
+      "@id": "https://orcid.org/0009-0005-2881-8458",
+      "@type": "Person",
+      "name": "Noppadon Chaiwisut",
+      "affiliation": "Independent Researcher, Thailand"
+    },
+    {
+      "@id": "checkpoints/adversarial_t1_t7.jsonl",
+      "@type": "File",
+      "name": "adversarial_t1_t7.jsonl",
+      "contentSize": "30455",
+      "sha256": "d8f1495095207406590f2daf71b539178a788e78df9b59ef06a11d5a140235a3"
+    },
+    {
+      "@id": "checkpoints/full_security_core_deterministic.jsonl",
+      "@type": "File",
+      "name": "full_security_core_deterministic.jsonl",
+      "contentSize": "165140",
+      "sha256": "b6a9ef29364c4e29ceb7f627f95658e79d833e9dd5a0e5f27f553b96e940defc"
+    },
+    {
+      "@id": "checkpoints/gate0_micro5.jsonl",
+      "@type": "File",
+      "name": "gate0_micro5.jsonl",
+      "contentSize": "6482",
+      "sha256": "f5de49eebcf15665ad447a530d30c1828cb099d4031b99c3bd2ed902b9762bb3"
+    },
+    {
+      "@id": "checkpoints/gate0_n5_receipt.json",
+      "@type": "File",
+      "name": "gate0_n5_receipt.json",
+      "contentSize": "438",
+      "sha256": "c85b1b41576ea2feaee70390d287065d07b970cfa7a46e7361880e04f789fbc3"
+    },
+    {
+      "@id": "results/summary_metrics.json",
+      "@type": "File",
+      "name": "summary_metrics.json",
+      "contentSize": "4678",
+      "sha256": "85bc494039a2667ddbe1fafd46098be915b0e0437a2aeae34f326e269487c478"
+    },
+    {
+      "@id": "figures/fig1-veriguard-architecture.pdf",
+      "@type": "File",
+      "name": "fig1-veriguard-architecture.pdf",
+      "contentSize": "43676",
+      "sha256": "e586cb6ebc9464872eddb36babe7cf69246e57497c8b92f2912392397ecaec32"
+    },
+    {
+      "@id": "figures/fig1-veriguard-architecture.png",
+      "@type": "File",
+      "name": "fig1-veriguard-architecture.png",
+      "contentSize": "433303",
+      "sha256": "8f886bcf2d9e9ffce160e7c14e6ebe344c05dd917a96ffd98f2a5c1337d9d14f"
+    },
+    {
+      "@id": "figures/fig1-veriguard-architecture.svg",
+      "@type": "File",
+      "name": "fig1-veriguard-architecture.svg",
+      "contentSize": "140669",
+      "sha256": "0df177224c25b184dde6b5d7c4f571a309be661f7281a1097b765f014cef5797"
+    },
+    {
+      "@id": "figures/fig2-five-tier-gate.pdf",
+      "@type": "File",
+      "name": "fig2-five-tier-gate.pdf",
+      "contentSize": "37937",
+      "sha256": "5963cac36d837e70100e3d0c681c20457cec16c375aadfb108e32465fd697158"
+    },
+    {
+      "@id": "figures/fig2-five-tier-gate.png",
+      "@type": "File",
+      "name": "fig2-five-tier-gate.png",
+      "contentSize": "233684",
+      "sha256": "7849178e41d802e405ab771337069f3826080493dfbc2e9be8ba086e43ed120e"
+    },
+    {
+      "@id": "figures/fig2-five-tier-gate.svg",
+      "@type": "File",
+      "name": "fig2-five-tier-gate.svg",
+      "contentSize": "99183",
+      "sha256": "f278abb42d3ffdcbec75d8b755dfd92d58d10751a00ddbaa0fbd7365f6b10380"
+    },
+    {
+      "@id": "figures/fig3-ablation-rcr.pdf",
+      "@type": "File",
+      "name": "fig3-ablation-rcr.pdf",
+      "contentSize": "39172",
+      "sha256": "029f7f0aaea5dc39bd8137cc4342ca892c64d819f7910caaf61d453d9991286f"
+    },
+    {
+      "@id": "figures/fig3-ablation-rcr.png",
+      "@type": "File",
+      "name": "fig3-ablation-rcr.png",
+      "contentSize": "257388",
+      "sha256": "20f1ecc722b8a57115fb47f3e61d6abf4128f9b92c60e3de0524d8ead994441b"
+    },
+    {
+      "@id": "figures/fig3-ablation-rcr.svg",
+      "@type": "File",
+      "name": "fig3-ablation-rcr.svg",
+      "contentSize": "103283",
+      "sha256": "06b10199823eb7f0933c5ed92d749a062076dfd0e395ce8dc1fcdca692785ab1"
+    },
+    {
+      "@id": "figures/fig4-adversarial-gate-efficacy.pdf",
+      "@type": "File",
+      "name": "fig4-adversarial-gate-efficacy.pdf",
+      "contentSize": "34279",
+      "sha256": "372ad54d5ce120f5f511c264ca4cf4581833ae5e9333854b6f3aedcb8db39897"
+    },
+    {
+      "@id": "figures/fig4-adversarial-gate-efficacy.png",
+      "@type": "File",
+      "name": "fig4-adversarial-gate-efficacy.png",
+      "contentSize": "182403",
+      "sha256": "2a60cb8b287cefe3de497d63a09958fcf7f88dd4aca88920d6383b3aab24d3ba"
+    },
+    {
+      "@id": "figures/fig4-adversarial-gate-efficacy.svg",
+      "@type": "File",
+      "name": "fig4-adversarial-gate-efficacy.svg",
+      "contentSize": "82637",
+      "sha256": "13dd8cd73f8f439918cae32213ad53d051365aece285f9578df7615c84d5e9fd"
+    }
+  ]
+}

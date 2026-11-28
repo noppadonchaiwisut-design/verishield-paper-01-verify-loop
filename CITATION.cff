@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or cite this work or its Lean 4 evaluation artifacts, please cite it as below."
+title: "VeriGuard-Repair: Verifier-Guided Error-Driven Proof Repair and Budget-Conscious Security Autoformalization in Lean 4 with Five-Tier Anti-Reward-Hacking Guardrails"
+type: article
+authors:
+  - family-names: "Chaiwisut"
+    given-names: "Noppadon"
+    orcid: "https://orcid.org/0009-0005-2881-8458"
+    affiliation: "Independent Researcher, Thailand"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: CC-BY-4.0
+keywords:
+  - "Formal Verification"
+  - "Lean 4"
+  - "Error-Driven Proof Repair"
+  - "Security Autoformalization"
+  - "Anti-Reward-Hacking"
+  - "Trusted Computing Base"
+  - "Blueprint DAG"
